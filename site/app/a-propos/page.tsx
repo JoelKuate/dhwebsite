@@ -32,7 +32,8 @@ export default function AProposPage() {
         eyebrow="À propos"
         title="Le cabinet de transformation numérique des organisations ambitieuses"
         subtitle="Conseil, réalisation et formation : nous couvrons l'ensemble du cycle numérique, avec l'exigence d'un grand cabinet et la proximité d'un partenaire."
-        variant="ink"
+        scene="ai"
+        tint="accent"
       />
 
       <section className="py-16 md:py-20">

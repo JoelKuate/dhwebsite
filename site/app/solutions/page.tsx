@@ -1,9 +1,12 @@
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import PageHero from "@/components/sections/PageHero";
+import SceneIllustration from "@/components/visuals/SceneIllustration";
 import { solutions } from "@/data/solutions";
 
 export const metadata = { title: "Solutions" };
+
+const SOLUTION_SCENE = { jurisis: "scale", indibot: "spark" } as const;
 
 export default function SolutionsPage() {
   return (
@@ -12,8 +15,8 @@ export default function SolutionsPage() {
         eyebrow="Solutions"
         title="Nos produits phares"
         subtitle="Deux solutions propriétaires nées de notre pratique de terrain, en conseil et en réalisation."
-        variant="accent"
-        dark
+        scene="spark"
+        tint="accent"
       />
       <section className="py-16 md:py-20">
         <Container>
@@ -22,13 +25,15 @@ export default function SolutionsPage() {
               <Link
                 key={s.slug}
                 href={`/solutions/${s.slug}`}
-                className="group relative block overflow-hidden rounded-2xl border border-line p-8 transition-all hover:shadow-xl"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-line transition-all hover:border-ink/30 hover:shadow-xl"
               >
-                <div
-                  className="absolute right-0 top-0 h-40 w-40 rounded-full opacity-20 blur-2xl transition-opacity group-hover:opacity-40"
-                  style={{ background: i === 0 ? "var(--color-accent)" : "var(--color-blue)" }}
-                />
-                <div className="relative">
+                <div className="bg-gradient-to-br from-soft to-white">
+                  <SceneIllustration
+                    scene={SOLUTION_SCENE[s.slug as keyof typeof SOLUTION_SCENE]}
+                    className="h-48 w-full"
+                  />
+                </div>
+                <div className="p-8">
                   <span className="eyebrow text-accent">
                     {i === 0 ? "IA juridique" : "Productivité"}
                   </span>

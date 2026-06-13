@@ -34,7 +34,8 @@ export default function AgendaPage() {
         eyebrow="Agenda"
         title="Sessions d'info, ateliers et rencontres"
         subtitle="Inscrivez-vous via la prise de rendez-vous — nous vous confirmerons les prochaines dates."
-        variant="violet"
+        scene="learn"
+        tint="violet"
       />
       <section className="py-16 md:py-20">
         <Container>

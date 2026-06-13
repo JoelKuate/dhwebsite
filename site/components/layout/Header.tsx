@@ -71,7 +71,7 @@ export default function Header() {
 
       <header className="border-b border-line bg-white/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:px-10 lg:px-14">
-          <Link href="/" className="text-lg font-extrabold tracking-tight">
+          <Link href="/" className="font-display text-xl font-extrabold tracking-tight">
             Digital House<span className="text-accent">.</span>
           </Link>
 
@@ -81,7 +81,7 @@ export default function Header() {
               <div key={item.href} className="group relative">
                 <Link
                   href={item.href}
-                  className="flex items-center gap-1 text-sm font-medium text-muted transition-colors hover:text-ink"
+                  className="flex items-center gap-1 font-display text-[15px] font-semibold text-ink/75 transition-colors hover:text-accent"
                 >
                   {item.label}
                   {item.children.length > 0 && (
@@ -118,7 +118,10 @@ export default function Header() {
           </nav>
 
           <div className="hidden items-center gap-4 lg:flex">
-            <Link href="/contact" className="text-sm font-medium text-muted hover:text-ink">
+            <Link
+              href="/contact"
+              className="font-display text-[15px] font-semibold text-ink/75 hover:text-accent"
+            >
               Contact
             </Link>
             <Link
@@ -148,7 +151,11 @@ export default function Header() {
             {NAV.map((item) => (
               <div key={item.href} className="border-b border-line/70 py-3">
                 <div className="flex items-center justify-between">
-                  <Link href={item.href} className="font-medium" onClick={() => setOpen(false)}>
+                  <Link
+                    href={item.href}
+                    className="font-display text-base font-semibold"
+                    onClick={() => setOpen(false)}
+                  >
                     {item.label}
                   </Link>
                   {item.children.length > 0 && (

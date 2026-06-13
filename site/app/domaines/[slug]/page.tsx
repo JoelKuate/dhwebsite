@@ -2,7 +2,10 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
-import HeroArt from "@/components/visuals/HeroArt";
+import SceneIllustration, {
+  DOMAINE_SCENE,
+  SERVICE_SCENE,
+} from "@/components/visuals/SceneIllustration";
 import { domaines } from "@/data/domaines";
 import { services } from "@/data/services";
 import { SITE } from "@/data/site";
@@ -36,11 +39,8 @@ export default async function DomainePage({ params }: { params: Promise<{ slug: 
             </h1>
             <p className="mt-5 max-w-xl text-lg text-muted">{domaine.accroche}</p>
           </div>
-          <div className="relative hidden lg:block">
-            <div className="glow relative overflow-hidden rounded-3xl bg-[#0b0b0d] p-8">
-              <div className="grid-overlay rounded-3xl" />
-              <HeroArt variant="accent" className="relative w-full" />
-            </div>
+          <div className="relative hidden overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-accent/10 to-accent-warm/5 p-6 shadow-sm lg:block">
+            <SceneIllustration scene={DOMAINE_SCENE[domaine.slug]} className="w-full" />
           </div>
         </Container>
       </section>
@@ -68,10 +68,15 @@ export default async function DomainePage({ params }: { params: Promise<{ slug: 
               <Link
                 key={s.slug}
                 href={`/services/${s.categorie}/${s.slug}`}
-                className="block rounded-lg border border-neutral-200 bg-white p-6 transition-shadow hover:shadow-md"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all hover:border-ink/30 hover:shadow-md"
               >
-                <p className="font-bold">{s.titre}</p>
-                <p className="mt-2 text-sm text-muted">{s.accroche}</p>
+                <div className="bg-gradient-to-br from-soft to-white">
+                  <SceneIllustration scene={SERVICE_SCENE[s.slug]} className="h-32 w-full" />
+                </div>
+                <div className="p-6">
+                  <p className="font-extrabold tracking-tight">{s.titre}</p>
+                  <p className="mt-2 text-sm text-muted">{s.accroche}</p>
+                </div>
               </Link>
             ))}
           </div>

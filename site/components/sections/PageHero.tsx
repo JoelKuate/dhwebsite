@@ -1,42 +1,27 @@
 import Container from "@/components/ui/Container";
-import HeroArt from "@/components/visuals/HeroArt";
-import AuroraBackground from "@/components/visuals/AuroraBackground";
+import SceneIllustration from "@/components/visuals/SceneIllustration";
+
+type Scene = Parameters<typeof SceneIllustration>[0]["scene"];
 
 export default function PageHero({
   eyebrow,
   title,
   subtitle,
-  variant = "accent",
-  dark = false,
+  scene = "ai",
+  tint = "accent",
 }: {
   eyebrow: string;
   title: string;
   subtitle?: string;
-  variant?: "accent" | "blue" | "violet" | "green" | "ink";
-  dark?: boolean;
+  scene?: Scene;
+  tint?: "accent" | "blue" | "violet" | "green";
 }) {
-  if (dark) {
-    return (
-      <section className="relative overflow-hidden bg-[#070708] py-20 text-white md:py-28">
-        <AuroraBackground />
-        <Container className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <p className="eyebrow text-accent">{eyebrow}</p>
-            <h1 className="mt-4 text-4xl font-black tracking-tight md:text-6xl md:leading-[1.04]">
-              {title}
-            </h1>
-            {subtitle && (
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-neutral-300">{subtitle}</p>
-            )}
-          </div>
-          <div className="hidden lg:block">
-            <HeroArt variant={variant} className="w-full" />
-          </div>
-        </Container>
-      </section>
-    );
-  }
-
+  const tints: Record<string, string> = {
+    accent: "from-accent/10 to-accent-warm/5",
+    blue: "from-blue/10 to-violet/5",
+    violet: "from-violet/10 to-accent/5",
+    green: "from-[#0e9f6e]/10 to-blue/5",
+  };
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-soft to-white py-16 md:py-24">
       <div className="mesh opacity-40" />
@@ -50,12 +35,10 @@ export default function PageHero({
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{subtitle}</p>
           )}
         </div>
-        {/* illustration sur panneau sombre lumineux pour le contraste */}
-        <div className="relative hidden lg:block">
-          <div className="glow relative overflow-hidden rounded-3xl bg-[#0b0b0d] p-8">
-            <div className="grid-overlay rounded-3xl" />
-            <HeroArt variant={variant} className="relative w-full" />
-          </div>
+        <div
+          className={`relative hidden overflow-hidden rounded-3xl border border-line bg-gradient-to-br ${tints[tint]} p-6 shadow-sm lg:block`}
+        >
+          <SceneIllustration scene={scene} className="w-full" />
         </div>
       </Container>
     </section>

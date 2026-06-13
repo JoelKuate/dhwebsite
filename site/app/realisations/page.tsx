@@ -11,7 +11,8 @@ export default function RealisationsPage() {
         eyebrow="Réalisations"
         title="Des projets, des résultats"
         subtitle="Un aperçu de nos accompagnements, du produit IA à l'installation Starlink."
-        variant="green"
+        scene="chart"
+        tint="green"
       />
       <section className="py-16 md:py-20">
         <Container>

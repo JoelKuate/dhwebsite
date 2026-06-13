@@ -21,7 +21,8 @@ export default function ActualitesPage() {
         eyebrow="Actualités & Insights"
         title="Analyses, conseils et nouveautés"
         subtitle="Le regard de nos experts sur l'IA, la cybersécurité et la transformation numérique."
-        variant="blue"
+        scene="book"
+        tint="blue"
       />
       <section className="py-16 md:py-20">
         <Container>

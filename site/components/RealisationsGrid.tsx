@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { realisations } from "@/data/realisations";
 import { secteurs } from "@/data/secteurs";
+import SceneIllustration, { SECTEUR_SCENE } from "@/components/visuals/SceneIllustration";
 
 export default function RealisationsGrid() {
   const [filtre, setFiltre] = useState<string | null>(null);
@@ -35,13 +36,19 @@ export default function RealisationsGrid() {
       </div>
       <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {liste.map((r) => (
-          <div key={r.slug} className="rounded-lg border border-neutral-200 p-6">
-            <p className="text-xs font-bold uppercase tracking-widest text-accent">
-              {secteurTitre(r.secteur)}
-            </p>
-            <p className="mt-2 font-bold">{r.titre}</p>
-            <p className="mt-2 text-sm text-muted">{r.resume}</p>
-            <p className="mt-3 text-sm font-medium text-ink">→ {r.resultat}</p>
+          <div
+            key={r.slug}
+            className="flex flex-col overflow-hidden rounded-2xl border border-line transition-shadow hover:shadow-lg"
+          >
+            <div className="bg-gradient-to-br from-soft to-white">
+              <SceneIllustration scene={SECTEUR_SCENE[r.secteur]} className="h-36 w-full" />
+            </div>
+            <div className="flex flex-1 flex-col p-6">
+              <p className="eyebrow text-accent">{secteurTitre(r.secteur)}</p>
+              <p className="mt-2 font-extrabold tracking-tight">{r.titre}</p>
+              <p className="mt-2 flex-1 text-sm text-muted">{r.resume}</p>
+              <p className="mt-3 text-sm font-semibold text-ink">→ {r.resultat}</p>
+            </div>
           </div>
         ))}
       </div>

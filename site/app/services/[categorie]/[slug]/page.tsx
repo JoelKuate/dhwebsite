@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
-import HeroArt from "@/components/visuals/HeroArt";
+import SceneIllustration, { SERVICE_SCENE } from "@/components/visuals/SceneIllustration";
 import { categories, services } from "@/data/services";
 import { SITE } from "@/data/site";
 
@@ -51,18 +51,18 @@ export default async function ServicePage({
               </Button>
             </div>
           </div>
-          <div className="relative hidden lg:block">
-            <div className="glow relative overflow-hidden rounded-3xl bg-[#0b0b0d] p-8">
-              <div className="grid-overlay rounded-3xl" />
-              <HeroArt variant="blue" className="relative w-full" />
-            </div>
+          <div className="relative hidden overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-blue/10 to-violet/5 p-6 shadow-sm lg:block">
+            <SceneIllustration scene={SERVICE_SCENE[service.slug]} className="w-full" />
           </div>
         </Container>
       </section>
 
       <section className="py-16">
-        <Container className="max-w-3xl">
-          <p className="leading-relaxed text-muted">{service.description}</p>
+        <Container className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+          <p className="text-lg leading-relaxed text-muted">{service.description}</p>
+          <div className="hidden overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-soft to-white p-6 lg:block">
+            <SceneIllustration scene={SERVICE_SCENE[service.slug]} className="w-full" />
+          </div>
         </Container>
       </section>
 

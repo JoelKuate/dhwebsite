@@ -12,12 +12,10 @@ import MockCode from "@/components/visuals/MockCode";
 import FeatureRow from "@/components/sections/FeatureRow";
 import Process from "@/components/sections/Process";
 import Faq from "@/components/sections/Faq";
-import Testimonials from "@/components/sections/Testimonials";
 import { domaines } from "@/data/domaines";
 import { secteurs } from "@/data/secteurs";
 import { solutions } from "@/data/solutions";
 import { SITE } from "@/data/site";
-import { getArticles } from "@/lib/articles";
 
 const GRADIENTS = [
   "linear-gradient(135deg,#f03e2f,#fdb022)",
@@ -32,8 +30,6 @@ const DOTS =
   "radial-gradient(rgba(255,255,255,0.25) 1px, transparent 1px)";
 
 export default function Home() {
-  const articles = getArticles().slice(0, 3);
-
   return (
     <>
       {/* ===== HERO (sombre + aurora animée) ===== */}
@@ -295,52 +291,6 @@ export default function Home() {
                   <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-5">
                     <span className="text-lg font-bold text-white drop-shadow-sm">{s.titre}</span>
                     <span className="text-white transition-transform group-hover:translate-x-1">→</span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* ===== TÉMOIGNAGES ===== */}
-      <Testimonials />
-
-      {/* ===== ACTUALITÉS (avec images) ===== */}
-      <section className="py-20 md:py-24">
-        <Container>
-          <div className="flex items-end justify-between">
-            <SectionHeading kicker="Actualités" title="Nos dernières publications" />
-            <Link
-              href="/actualites"
-              className="mb-10 hidden items-center gap-1.5 text-sm font-semibold text-ink hover:text-accent md:inline-flex"
-            >
-              Tout voir <span>→</span>
-            </Link>
-          </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {articles.map((a, i) => (
-              <Reveal key={a.slug} delay={i * 0.06}>
-                <Link
-                  href={`/actualites/${a.slug}`}
-                  className="group block overflow-hidden rounded-2xl border border-line transition-all hover:shadow-lg"
-                >
-                  <div
-                    className="relative h-44 overflow-hidden"
-                    style={{ background: GRADIENTS[i % GRADIENTS.length] }}
-                  >
-                    <span
-                      className="absolute inset-0 transition-transform duration-500 group-hover:scale-110"
-                      style={{ backgroundImage: DOTS, backgroundSize: "16px 16px" }}
-                    />
-                    <span className="absolute left-4 top-4 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold text-ink">
-                      Article
-                    </span>
-                  </div>
-                  <div className="p-6">
-                    <p className="eyebrow text-muted">{a.date}</p>
-                    <p className="mt-2 text-lg font-bold leading-snug">{a.titre}</p>
-                    <p className="mt-2 line-clamp-2 text-sm text-muted">{a.resume}</p>
                   </div>
                 </Link>
               </Reveal>
