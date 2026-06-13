@@ -9,6 +9,8 @@ import MockDashboard from "@/components/visuals/MockDashboard";
 import MockChat from "@/components/visuals/MockChat";
 import MockCode from "@/components/visuals/MockCode";
 import FeatureRow from "@/components/sections/FeatureRow";
+import Process from "@/components/sections/Process";
+import Faq from "@/components/sections/Faq";
 import Testimonials from "@/components/sections/Testimonials";
 import { domaines } from "@/data/domaines";
 import { secteurs } from "@/data/secteurs";
@@ -197,6 +199,11 @@ export default function Home() {
         />
       </div>
 
+      {/* ===== MÉTHODE ===== */}
+      <div className="border-t border-line">
+        <Process />
+      </div>
+
       {/* ===== STATS ===== */}
       <section className="relative overflow-hidden bg-ink py-20 text-white">
         <div className="mesh opacity-40" />
@@ -328,6 +335,9 @@ export default function Home() {
           </div>
         </Container>
       </section>
+
+      {/* ===== FAQ ===== */}
+      <Faq />
 
       {/* ===== CTA FINAL ===== */}
       <section className="relative overflow-hidden bg-accent py-20 text-center md:py-24">
