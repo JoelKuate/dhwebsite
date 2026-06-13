@@ -1,11 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #111111;
+  --color-ink: #0c0c0d;
   --color-accent: #f03e2f;
-  --color-soft: #f7f7f8;
-  --color-muted: #555555;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-accent-warm: #fdb022;
+  --color-blue: #2f6bff;
+  --color-violet: #7c5cff;
+  --color-soft: #f5f5f4;
+  --color-line: #e7e6e3;
+  --color-muted: #565452;
+
+  --font-sans: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
 html {
@@ -13,28 +19,161 @@ html {
 }
 
 body {
-  background: #ffffff;
-  color: var(--color-ink);
-  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Typographie des articles (actualités MDX) */
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* ---- Eyebrow / mono label ---- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ---- Gradient mesh blobs (atmosphere) ---- */
+.mesh {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.mesh::before,
+.mesh::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.5;
+}
+.mesh::before {
+  width: 38rem;
+  height: 38rem;
+  top: -14rem;
+  right: -10rem;
+  background: radial-gradient(circle at 30% 30%, #ffd6a0, #f03e2f 55%, transparent 70%);
+}
+.mesh::after {
+  width: 30rem;
+  height: 30rem;
+  bottom: -12rem;
+  left: -8rem;
+  background: radial-gradient(circle at 50% 50%, #b9c8ff, #2f6bff 55%, transparent 72%);
+  opacity: 0.35;
+}
+
+/* ---- Subtle grain overlay ---- */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- Browser frame (product mockups) ---- */
+.browser {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.02),
+    0 30px 60px -20px rgba(12, 12, 13, 0.25),
+    0 12px 24px -12px rgba(12, 12, 13, 0.18);
+}
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 14px;
+  background: #fafafa;
+  border-bottom: 1px solid var(--color-line);
+}
+.browser-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #e2e2e0;
+}
+
+/* ---- Marquee (logo cloud / band) ---- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ---- Float animation for mockups ---- */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee,
+  .float {
+    animation: none;
+  }
+}
+
+/* ---- Link underline sweep ---- */
+.link-sweep {
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s ease;
+}
+.link-sweep:hover {
+  background-size: 100% 2px;
+}
+
+/* ---- Article typography ---- */
 .prose-dh h2 {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 800;
-  margin: 2rem 0 0.75rem;
+  letter-spacing: -0.01em;
+  margin: 2.2rem 0 0.75rem;
 }
 .prose-dh p {
-  margin: 0.75rem 0;
-  line-height: 1.75;
-  color: #333;
+  margin: 0.85rem 0;
+  line-height: 1.8;
+  color: #2b2a28;
+  font-size: 1.05rem;
 }
 .prose-dh ul,
 .prose-dh ol {
-  margin: 0.75rem 0 0.75rem 1.25rem;
-  line-height: 1.75;
-  color: #333;
+  margin: 0.85rem 0 0.85rem 1.25rem;
+  line-height: 1.8;
+  color: #2b2a28;
 }
 .prose-dh ol {
   list-style: decimal;
@@ -45,7 +184,9 @@ body {
 .prose-dh a {
   color: var(--color-accent);
   text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .prose-dh strong {
   color: var(--color-ink);
+  font-weight: 700;
 }

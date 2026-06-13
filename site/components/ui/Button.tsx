@@ -1,27 +1,35 @@
 import Link from "next/link";
 
 const styles = {
-  primary: "bg-accent text-white hover:bg-[#d8341f]",
+  primary: "bg-accent text-white shadow-sm hover:bg-[#d8341f] hover:shadow-md",
   dark: "bg-ink text-white hover:bg-black",
-  outline: "border border-neutral-300 text-ink hover:border-ink",
-  white: "bg-white text-accent hover:bg-neutral-100",
+  outline: "border border-line text-ink hover:border-ink hover:bg-soft",
+  white: "bg-white text-ink hover:bg-neutral-100",
+  ghost: "text-ink hover:bg-soft",
 } as const;
 
 export default function Button({
   href,
   variant = "primary",
+  arrow = false,
   children,
 }: {
   href: string;
   variant?: keyof typeof styles;
+  arrow?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <Link
       href={href}
-      className={`inline-block rounded-md px-5 py-3 text-sm font-semibold transition-colors ${styles[variant]}`}
+      className={`group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all ${styles[variant]}`}
     >
       {children}
+      {arrow && (
+        <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
+          →
+        </span>
+      )}
     </Link>
   );
 }
