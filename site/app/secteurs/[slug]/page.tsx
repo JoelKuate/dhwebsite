@@ -25,11 +25,14 @@ export default async function SecteurPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <section className="bg-soft py-20">
-        <Container>
-          <p className="text-xs font-bold uppercase tracking-widest text-accent">Secteur</p>
-          <h1 className="mt-3 text-4xl font-extrabold tracking-tight md:text-5xl">{secteur.titre}</h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{secteur.enjeux}</p>
+      <section className="relative overflow-hidden bg-soft py-20 md:py-24">
+        <div className="mesh opacity-50" />
+        <Container className="relative">
+          <p className="eyebrow text-accent">Secteur</p>
+          <h1 className="mt-4 text-4xl font-black tracking-tight md:text-6xl md:leading-[1.05]">
+            {secteur.titre}
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{secteur.enjeux}</p>
         </Container>
       </section>
 

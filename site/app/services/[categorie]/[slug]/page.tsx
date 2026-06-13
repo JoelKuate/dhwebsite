@@ -31,19 +31,22 @@ export default async function ServicePage({
 
   return (
     <>
-      <section className="bg-soft py-20">
-        <Container>
-          <p className="text-xs font-bold uppercase tracking-widest text-accent">
+      <section className="relative overflow-hidden bg-soft py-20 md:py-24">
+        <div className="mesh opacity-50" />
+        <Container className="relative">
+          <p className="eyebrow text-accent">
             <Link href={`/services/${cat.slug}`} className="hover:underline">
               {cat.titre}
             </Link>
           </p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight md:text-5xl">
+          <h1 className="mt-4 max-w-3xl text-4xl font-black tracking-tight md:text-6xl md:leading-[1.05]">
             {service.titre}
           </h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted">{service.accroche}</p>
+          <p className="mt-5 max-w-2xl text-lg text-muted">{service.accroche}</p>
           <div className="mt-8">
-            <Button href={SITE.rdvUrl}>Prendre rendez-vous</Button>
+            <Button href={SITE.rdvUrl} arrow>
+              Prendre rendez-vous
+            </Button>
           </div>
         </Container>
       </section>

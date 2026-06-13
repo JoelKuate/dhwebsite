@@ -20,15 +20,18 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
-      <section className="bg-ink py-24 text-center">
-        <Container>
-          <p className="text-xs font-bold uppercase tracking-widest text-accent">Solution</p>
-          <h1 className="mt-4 text-5xl font-extrabold tracking-tight text-white md:text-6xl">
+      <section className="relative overflow-hidden bg-ink py-24 text-center md:py-28">
+        <div className="mesh opacity-40" />
+        <Container className="relative">
+          <p className="eyebrow text-accent">Solution</p>
+          <h1 className="mt-5 text-5xl font-black tracking-tight text-white md:text-7xl">
             {solution.nom}
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-neutral-400">{solution.accroche}</p>
-          <div className="mt-8">
-            <Button href={solution.cta.href}>{solution.cta.label}</Button>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-neutral-400">{solution.accroche}</p>
+          <div className="mt-8 flex justify-center">
+            <Button href={solution.cta.href} arrow>
+              {solution.cta.label}
+            </Button>
           </div>
         </Container>
       </section>
