@@ -51,7 +51,12 @@ export default async function ServicePage({
               </Button>
             </div>
           </div>
-          <HeroArt variant="blue" className="hidden w-full lg:block" />
+          <div className="relative hidden lg:block">
+            <div className="glow relative overflow-hidden rounded-3xl bg-[#0b0b0d] p-8">
+              <div className="grid-overlay rounded-3xl" />
+              <HeroArt variant="blue" className="relative w-full" />
+            </div>
+          </div>
         </Container>
       </section>
 

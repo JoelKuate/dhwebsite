@@ -86,6 +86,83 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* ---- Aurora animée (fond "vidéo" du hero) ---- */
+.aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.aurora-1 {
+  width: 46rem;
+  height: 46rem;
+  top: -16rem;
+  left: -8rem;
+  background: radial-gradient(circle at 40% 40%, #ff7a45, #f03e2f 45%, transparent 70%);
+  animation: drift1 18s ease-in-out infinite;
+}
+.aurora-2 {
+  width: 40rem;
+  height: 40rem;
+  top: -6rem;
+  right: -10rem;
+  background: radial-gradient(circle at 50% 50%, #6f9bff, #2f6bff 45%, transparent 70%);
+  animation: drift2 22s ease-in-out infinite;
+}
+.aurora-3 {
+  width: 38rem;
+  height: 38rem;
+  bottom: -18rem;
+  left: 30%;
+  background: radial-gradient(circle at 50% 50%, #b98bff, #7c5cff 45%, transparent 70%);
+  animation: drift3 26s ease-in-out infinite;
+}
+@keyframes drift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, 40px) scale(1.18); }
+}
+@keyframes drift2 {
+  0%, 100% { transform: translate(0, 0) scale(1.05); }
+  50% { transform: translate(-50px, 50px) scale(0.9); }
+}
+@keyframes drift3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -40px) scale(1.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob {
+    animation: none;
+  }
+}
+
+/* Grille fine en overlay (texture tech) */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+/* Lueur autour des mockups */
+.glow {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 30px 80px -20px rgba(240, 62, 47, 0.35),
+    0 20px 60px -30px rgba(47, 107, 255, 0.4);
+}
+
 /* ---- Browser frame (product mockups) ---- */
 .browser {
   border-radius: 14px;

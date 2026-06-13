@@ -50,7 +50,7 @@ export default function HeroArt({
 
       {/* carte flottante 2 */}
       <g transform="rotate(10 360 250)">
-        <rect x="300" y="220" width="120" height="74" rx="12" fill="#0c0c0d" />
+        <rect x="300" y="220" width="120" height="74" rx="12" fill="#15151a" stroke="#ffffff" strokeOpacity="0.18" />
         <circle cx="320" cy="240" r="8" fill={c2} />
         <rect x="336" y="236" width="64" height="7" rx="3.5" fill="#ffffff" fillOpacity="0.85" />
         <rect x="316" y="258" width="86" height="6" rx="3" fill="#ffffff" fillOpacity="0.25" />

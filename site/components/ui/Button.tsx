@@ -4,6 +4,7 @@ const styles = {
   primary: "bg-accent text-white shadow-sm hover:bg-[#d8341f] hover:shadow-md",
   dark: "bg-ink text-white hover:bg-black",
   outline: "border border-line text-ink hover:border-ink hover:bg-soft",
+  outlineLight: "border border-white/25 text-white hover:bg-white/10",
   white: "bg-white text-ink hover:bg-neutral-100",
   ghost: "text-ink hover:bg-soft",
 } as const;

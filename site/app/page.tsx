@@ -5,6 +5,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import LogoCloud from "@/components/visuals/LogoCloud";
 import BrowserFrame from "@/components/visuals/BrowserFrame";
+import AuroraBackground from "@/components/visuals/AuroraBackground";
 import MockDashboard from "@/components/visuals/MockDashboard";
 import MockChat from "@/components/visuals/MockChat";
 import MockCode from "@/components/visuals/MockCode";
@@ -35,28 +36,32 @@ export default function Home() {
 
   return (
     <>
-      {/* ===== HERO ===== */}
-      <section className="relative overflow-hidden bg-white">
-        <div className="mesh" />
-        <Container className="relative pt-20 pb-10 text-center md:pt-28">
+      {/* ===== HERO (sombre + aurora animée) ===== */}
+      <section className="relative overflow-hidden bg-[#070708] text-white">
+        <AuroraBackground />
+        <Container className="relative pt-24 pb-16 text-center md:pt-32">
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 text-[12px] font-medium text-muted shadow-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[12px] font-medium text-neutral-300 backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
               Cabinet de transformation numérique
             </span>
             <h1 className="mx-auto mt-7 max-w-4xl text-5xl font-black leading-[1.02] tracking-tight md:text-7xl">
               Embrasser la technologie.
               <br />
-              Embrasser l&apos;<span className="text-accent">ambition</span>.
+              Embrasser l&apos;
+              <span className="bg-gradient-to-r from-accent via-[#ff7a45] to-accent-warm bg-clip-text text-transparent">
+                ambition
+              </span>
+              .
             </h1>
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted">
+            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-neutral-300">
               {SITE.sousSlogan}
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <Button href={SITE.rdvUrl} variant="primary" arrow>
                 Prendre rendez-vous
               </Button>
-              <Button href="/services" variant="outline">
+              <Button href="/services" variant="outlineLight">
                 Découvrir nos services
               </Button>
             </div>
@@ -65,21 +70,25 @@ export default function Home() {
           {/* Visuel produit flottant */}
           <Reveal delay={0.15}>
             <div className="relative mx-auto mt-16 max-w-4xl">
-              <BrowserFrame url="app.digitalhouse.io/insights">
-                <MockDashboard />
-              </BrowserFrame>
-              {/* petites cartes flottantes */}
-              <div className="absolute -left-4 top-16 hidden rounded-xl border border-line bg-white px-3 py-2 text-left shadow-lg md:block">
-                <div className="eyebrow text-accent">Cyber</div>
-                <div className="text-sm font-bold">0 incident</div>
+              <div className="glow rounded-2xl">
+                <BrowserFrame url="app.digitalhouse.io/insights">
+                  <MockDashboard />
+                </BrowserFrame>
               </div>
-              <div className="absolute -right-4 bottom-12 hidden rounded-xl border border-line bg-white px-3 py-2 text-left shadow-lg md:block">
+              {/* petites cartes flottantes */}
+              <div className="float absolute -left-4 top-16 hidden rounded-xl border border-line bg-white px-3 py-2 text-left shadow-xl md:block">
+                <div className="eyebrow text-accent">Cyber</div>
+                <div className="text-sm font-bold text-ink">0 incident</div>
+              </div>
+              <div className="float absolute -right-4 bottom-12 hidden rounded-xl border border-line bg-white px-3 py-2 text-left shadow-xl md:block">
                 <div className="eyebrow text-blue">Formation</div>
-                <div className="text-sm font-bold">98 % satisfaits</div>
+                <div className="text-sm font-bold text-ink">98 % satisfaits</div>
               </div>
             </div>
           </Reveal>
         </Container>
+        {/* fondu vers le contenu */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />
       </section>
 
       {/* ===== LOGO CLOUD ===== */}
@@ -221,31 +230,35 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ===== SOLUTIONS ===== */}
-      <section className="py-20 md:py-24">
-        <Container>
+      {/* ===== SOLUTIONS (sombre) ===== */}
+      <section className="relative overflow-hidden bg-[#070708] py-20 text-white md:py-24">
+        <AuroraBackground />
+        <Container className="relative">
           <SectionHeading
             kicker="Solutions"
             title="Nos produits phares"
             subtitle="Deux solutions propriétaires nées de notre pratique de terrain."
+            dark
           />
           <div className="grid gap-5 md:grid-cols-2">
             {solutions.map((s, i) => (
               <Reveal key={s.slug} delay={i * 0.08}>
                 <Link
                   href={`/solutions/${s.slug}`}
-                  className="group relative block overflow-hidden rounded-2xl border border-line p-8 transition-all hover:shadow-xl"
+                  className="group relative block overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur transition-all hover:border-white/25 hover:bg-white/[0.06]"
                 >
                   <div
-                    className="absolute right-0 top-0 h-40 w-40 rounded-full opacity-20 blur-2xl transition-opacity group-hover:opacity-40"
+                    className="absolute right-0 top-0 h-40 w-40 rounded-full opacity-30 blur-2xl transition-opacity group-hover:opacity-60"
                     style={{
                       background: i === 0 ? "var(--color-accent)" : "var(--color-blue)",
                     }}
                   />
                   <div className="relative">
-                    <span className="eyebrow text-accent">{i === 0 ? "IA juridique" : "Productivité"}</span>
+                    <span className="eyebrow text-accent">
+                      {i === 0 ? "IA juridique" : "Productivité"}
+                    </span>
                     <p className="mt-3 text-3xl font-black tracking-tight">{s.nom}</p>
-                    <p className="mt-3 max-w-sm text-muted">{s.accroche}</p>
+                    <p className="mt-3 max-w-sm text-neutral-400">{s.accroche}</p>
                     <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold">
                       {s.cta.label}
                       <span className="transition-transform group-hover:translate-x-0.5">→</span>

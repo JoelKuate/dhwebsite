@@ -36,7 +36,12 @@ export default async function DomainePage({ params }: { params: Promise<{ slug: 
             </h1>
             <p className="mt-5 max-w-xl text-lg text-muted">{domaine.accroche}</p>
           </div>
-          <HeroArt variant="accent" className="hidden w-full lg:block" />
+          <div className="relative hidden lg:block">
+            <div className="glow relative overflow-hidden rounded-3xl bg-[#0b0b0d] p-8">
+              <div className="grid-overlay rounded-3xl" />
+              <HeroArt variant="accent" className="relative w-full" />
+            </div>
+          </div>
         </Container>
       </section>
 
