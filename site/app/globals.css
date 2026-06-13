@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #111111;
+  --color-accent: #f03e2f;
+  --color-soft: #f7f7f8;
+  --color-muted: #555555;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typographie des articles (actualités MDX) */
+.prose-dh h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 2rem 0 0.75rem;
+}
+.prose-dh p {
+  margin: 0.75rem 0;
+  line-height: 1.75;
+  color: #333;
+}
+.prose-dh ul,
+.prose-dh ol {
+  margin: 0.75rem 0 0.75rem 1.25rem;
+  line-height: 1.75;
+  color: #333;
+}
+.prose-dh ol {
+  list-style: decimal;
+}
+.prose-dh ul {
+  list-style: disc;
+}
+.prose-dh a {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+.prose-dh strong {
+  color: var(--color-ink);
 }
