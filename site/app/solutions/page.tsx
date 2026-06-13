@@ -1,33 +1,49 @@
 import Link from "next/link";
 import Container from "@/components/ui/Container";
-import SectionHeading from "@/components/ui/SectionHeading";
+import PageHero from "@/components/sections/PageHero";
 import { solutions } from "@/data/solutions";
 
 export const metadata = { title: "Solutions" };
 
 export default function SolutionsPage() {
   return (
-    <section className="bg-ink py-20">
-      <Container>
-        <SectionHeading
-          kicker="Solutions"
-          title="Nos produits phares"
-          subtitle="Deux solutions propriétaires nées de nos projets clients."
-          dark
-        />
-        <div className="grid gap-4 md:grid-cols-2">
-          {solutions.map((s) => (
-            <Link
-              key={s.slug}
-              href={`/solutions/${s.slug}`}
-              className="block rounded-lg bg-neutral-900 p-8 transition-colors hover:bg-neutral-800"
-            >
-              <p className="text-2xl font-extrabold text-white">{s.nom}</p>
-              <p className="mt-2 text-neutral-400">{s.accroche}</p>
-            </Link>
-          ))}
-        </div>
-      </Container>
-    </section>
+    <>
+      <PageHero
+        eyebrow="Solutions"
+        title="Nos produits phares"
+        subtitle="Deux solutions propriétaires nées de notre pratique de terrain, en conseil et en réalisation."
+        variant="accent"
+        dark
+      />
+      <section className="py-16 md:py-20">
+        <Container>
+          <div className="grid gap-5 md:grid-cols-2">
+            {solutions.map((s, i) => (
+              <Link
+                key={s.slug}
+                href={`/solutions/${s.slug}`}
+                className="group relative block overflow-hidden rounded-2xl border border-line p-8 transition-all hover:shadow-xl"
+              >
+                <div
+                  className="absolute right-0 top-0 h-40 w-40 rounded-full opacity-20 blur-2xl transition-opacity group-hover:opacity-40"
+                  style={{ background: i === 0 ? "var(--color-accent)" : "var(--color-blue)" }}
+                />
+                <div className="relative">
+                  <span className="eyebrow text-accent">
+                    {i === 0 ? "IA juridique" : "Productivité"}
+                  </span>
+                  <p className="mt-3 text-3xl font-black tracking-tight">{s.nom}</p>
+                  <p className="mt-3 max-w-sm text-muted">{s.accroche}</p>
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold">
+                    {s.cta.label}
+                    <span className="transition-transform group-hover:translate-x-0.5">→</span>
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }

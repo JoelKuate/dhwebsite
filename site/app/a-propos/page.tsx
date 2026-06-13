@@ -1,5 +1,7 @@
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
+import PageHero from "@/components/sections/PageHero";
+import EngagementModels from "@/components/sections/EngagementModels";
 import { SITE } from "@/data/site";
 
 export const metadata = { title: "À propos" };
@@ -14,25 +16,27 @@ const VALEURS = [
     texte: "Pas de jargon : nous transférons la compétence autant que nous livrons des solutions.",
   },
   {
+    titre: "Indépendance",
+    texte: "Nos recommandations servent votre intérêt, jamais la vente d'une techno particulière.",
+  },
+  {
     titre: "Résultats",
-    texte: "Chaque mission se mesure à son impact réel sur votre organisation.",
+    texte: "Chaque mission se mesure à son impact réel, concret et durable, sur votre organisation.",
   },
 ];
 
 export default function AProposPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-soft py-20 md:py-24">
-        <div className="mesh opacity-50" />
-        <Container className="relative">
-          <p className="eyebrow text-accent">À propos</p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-black tracking-tight md:text-6xl md:leading-[1.05]">
-            Le cabinet de transformation numérique des organisations ambitieuses.
-          </h1>
-        </Container>
-      </section>
-      <section className="py-16">
-        <Container className="max-w-3xl space-y-5 leading-relaxed text-muted">
+      <PageHero
+        eyebrow="À propos"
+        title="Le cabinet de transformation numérique des organisations ambitieuses"
+        subtitle="Conseil, réalisation et formation : nous couvrons l'ensemble du cycle numérique, avec l'exigence d'un grand cabinet et la proximité d'un partenaire."
+        variant="ink"
+      />
+
+      <section className="py-16 md:py-20">
+        <Container className="max-w-3xl space-y-5 text-lg leading-relaxed text-muted">
           <p>
             Digital House est né d&apos;une conviction : la transformation numérique ne devrait pas
             être réservée aux grands groupes. Entreprises, indépendants, associations et institutions
@@ -49,19 +53,53 @@ export default function AProposPage() {
           </p>
         </Container>
       </section>
-      <section className="bg-soft py-16">
-        <Container>
-          <h2 className="text-2xl font-extrabold">Nos valeurs</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {VALEURS.map((v) => (
-              <div key={v.titre} className="rounded-lg border border-neutral-200 bg-white p-6">
-                <p className="font-bold">{v.titre}</p>
-                <p className="mt-2 text-sm text-muted">{v.texte}</p>
+
+      {/* Chiffres */}
+      <section className="relative overflow-hidden bg-ink py-16 text-white">
+        <div className="mesh opacity-40" />
+        <Container className="relative">
+          <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
+            {SITE.stats.map((st) => (
+              <div key={st.label}>
+                <p className="text-4xl font-black tracking-tight text-accent-warm md:text-5xl">
+                  {st.valeur}
+                </p>
+                <p className="mt-2 text-sm text-neutral-400">{st.label}</p>
               </div>
             ))}
           </div>
-          <div className="mt-10">
-            <Button href="/contact">Travailler avec nous</Button>
+        </Container>
+      </section>
+
+      {/* Valeurs */}
+      <section className="py-16 md:py-20">
+        <Container>
+          <h2 className="text-3xl font-extrabold tracking-tight">Nos valeurs</h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {VALEURS.map((v) => (
+              <div key={v.titre} className="rounded-2xl border border-line bg-white p-6">
+                <p className="text-lg font-extrabold tracking-tight">{v.titre}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{v.texte}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <EngagementModels />
+
+      <section className="bg-accent py-16 text-center">
+        <Container>
+          <h2 className="text-3xl font-black tracking-tight text-white md:text-4xl">
+            Travaillons ensemble
+          </h2>
+          <p className="mx-auto mt-3 max-w-lg text-white/85">
+            Un premier échange gratuit pour comprendre vos enjeux et tracer la route.
+          </p>
+          <div className="mt-7 flex justify-center">
+            <Button href={SITE.rdvUrl} variant="white" arrow>
+              Prendre rendez-vous
+            </Button>
           </div>
         </Container>
       </section>

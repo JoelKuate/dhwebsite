@@ -1,20 +1,23 @@
 import Container from "@/components/ui/Container";
-import SectionHeading from "@/components/ui/SectionHeading";
+import PageHero from "@/components/sections/PageHero";
 import RealisationsGrid from "@/components/RealisationsGrid";
 
 export const metadata = { title: "Réalisations" };
 
 export default function RealisationsPage() {
   return (
-    <section className="py-20">
-      <Container>
-        <SectionHeading
-          kicker="Réalisations"
-          title="Des projets, des résultats"
-          subtitle="Un aperçu de nos accompagnements, du produit IA à l'installation Starlink."
-        />
-        <RealisationsGrid />
-      </Container>
-    </section>
+    <>
+      <PageHero
+        eyebrow="Réalisations"
+        title="Des projets, des résultats"
+        subtitle="Un aperçu de nos accompagnements, du produit IA à l'installation Starlink."
+        variant="green"
+      />
+      <section className="py-16 md:py-20">
+        <Container>
+          <RealisationsGrid />
+        </Container>
+      </section>
+    </>
   );
 }
