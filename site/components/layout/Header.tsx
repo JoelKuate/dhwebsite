@@ -58,7 +58,7 @@ export default function Header() {
     <div className="sticky top-0 z-50">
       {/* Barre d'annonce */}
       <div className="bg-ink text-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-center gap-2 px-5 py-2 text-center text-[12px] md:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-6 py-2 text-center text-[12px] md:px-8">
           <span className="hidden h-1.5 w-1.5 rounded-full bg-accent sm:inline-block" />
           <span className="text-neutral-300">
             Nouveau : Indibot — 10 000 prompts pour booster votre productivité.
@@ -70,7 +70,7 @@ export default function Header() {
       </div>
 
       <header className="border-b border-line bg-white/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:px-10 lg:px-14">
           <Link href="/" className="text-lg font-extrabold tracking-tight">
             Digital House<span className="text-accent">.</span>
           </Link>

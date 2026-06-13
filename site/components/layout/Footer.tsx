@@ -43,7 +43,7 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-ink text-neutral-400">
       <div className="mesh opacity-30" />
-      <div className="relative mx-auto max-w-6xl px-5 md:px-8">
+      <div className="relative mx-auto max-w-7xl px-6 md:px-10 lg:px-14">
         {/* Bandeau CTA */}
         <div className="grid gap-6 border-b border-white/10 py-14 md:grid-cols-2 md:items-end">
           <div>

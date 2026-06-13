@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
+import HeroArt from "@/components/visuals/HeroArt";
 import { domaines } from "@/data/domaines";
 import { services } from "@/data/services";
 import { SITE } from "@/data/site";
@@ -27,12 +28,15 @@ export default async function DomainePage({ params }: { params: Promise<{ slug: 
     <>
       <section className="relative overflow-hidden bg-soft py-20 md:py-24">
         <div className="mesh opacity-50" />
-        <Container className="relative">
-          <p className="eyebrow text-accent">Domaine d&apos;action</p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-black tracking-tight md:text-6xl md:leading-[1.05]">
-            {domaine.titre}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg text-muted">{domaine.accroche}</p>
+        <Container className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <p className="eyebrow text-accent">Domaine d&apos;action</p>
+            <h1 className="mt-4 text-4xl font-black tracking-tight md:text-6xl md:leading-[1.05]">
+              {domaine.titre}
+            </h1>
+            <p className="mt-5 max-w-xl text-lg text-muted">{domaine.accroche}</p>
+          </div>
+          <HeroArt variant="accent" className="hidden w-full lg:block" />
         </Container>
       </section>
 
