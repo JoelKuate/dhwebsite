@@ -1,0 +1,70 @@
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import Container from "@/components/ui/Container";
+import Button from "@/components/ui/Button";
+import { secteurs } from "@/data/secteurs";
+import { services } from "@/data/services";
+import { SITE } from "@/data/site";
+
+export function generateStaticParams() {
+  return secteurs.map((s) => ({ slug: s.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const s = secteurs.find((x) => x.slug === slug);
+  return s ? { title: `Secteur ${s.titre}` } : {};
+}
+
+export default async function SecteurPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const secteur = secteurs.find((s) => s.slug === slug);
+  if (!secteur) notFound();
+
+  const pertinents = services.filter((s) => secteur.servicesPertinents.includes(s.slug));
+
+  return (
+    <>
+      <section className="bg-soft py-20">
+        <Container>
+          <p className="text-xs font-bold uppercase tracking-widest text-accent">Secteur</p>
+          <h1 className="mt-3 text-4xl font-extrabold tracking-tight md:text-5xl">{secteur.titre}</h1>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{secteur.enjeux}</p>
+        </Container>
+      </section>
+
+      <section className="py-16">
+        <Container>
+          <h2 className="text-2xl font-extrabold">Nos services pour ce secteur</h2>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {pertinents.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/services/${s.categorie}/${s.slug}`}
+                className="block rounded-lg border border-neutral-200 p-6 transition-shadow hover:shadow-md"
+              >
+                <p className="font-bold">{s.titre}</p>
+                <p className="mt-2 text-sm text-muted">{s.accroche}</p>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-soft py-16">
+        <Container className="max-w-3xl">
+          <p className="text-xs font-bold uppercase tracking-widest text-accent">Étude de cas</p>
+          <h2 className="mt-2 text-2xl font-extrabold">{secteur.etudeDeCas.titre}</h2>
+          <p className="mt-3 leading-relaxed text-muted">{secteur.etudeDeCas.texte}</p>
+          <blockquote className="mt-8 border-l-4 border-accent pl-5">
+            <p className="text-lg font-medium italic">« {secteur.temoignage.citation} »</p>
+            <p className="mt-2 text-sm text-muted">— {secteur.temoignage.auteur}</p>
+          </blockquote>
+          <div className="mt-8">
+            <Button href={SITE.rdvUrl}>Discuter de votre projet</Button>
+          </div>
+        </Container>
+      </section>
+    </>
+  );
+}
