@@ -1,0 +1,112 @@
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import Container from "@/components/ui/Container";
+import Button from "@/components/ui/Button";
+import { categories, services } from "@/data/services";
+import { SITE } from "@/data/site";
+
+export function generateStaticParams() {
+  return services.map((s) => ({ categorie: s.categorie, slug: s.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ categorie: string; slug: string }>;
+}) {
+  const { slug } = await params;
+  const s = services.find((x) => x.slug === slug);
+  return s ? { title: s.titre, description: s.accroche } : {};
+}
+
+export default async function ServicePage({
+  params,
+}: {
+  params: Promise<{ categorie: string; slug: string }>;
+}) {
+  const { categorie, slug } = await params;
+  const service = services.find((s) => s.slug === slug && s.categorie === categorie);
+  if (!service) notFound();
+  const cat = categories.find((c) => c.slug === categorie)!;
+
+  return (
+    <>
+      <section className="bg-soft py-20">
+        <Container>
+          <p className="text-xs font-bold uppercase tracking-widest text-accent">
+            <Link href={`/services/${cat.slug}`} className="hover:underline">
+              {cat.titre}
+            </Link>
+          </p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight md:text-5xl">
+            {service.titre}
+          </h1>
+          <p className="mt-4 max-w-2xl text-lg text-muted">{service.accroche}</p>
+          <div className="mt-8">
+            <Button href={SITE.rdvUrl}>Prendre rendez-vous</Button>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-16">
+        <Container className="max-w-3xl">
+          <p className="leading-relaxed text-muted">{service.description}</p>
+        </Container>
+      </section>
+
+      <section className="bg-soft py-16">
+        <Container>
+          <h2 className="text-2xl font-extrabold">Ce que vous y gagnez</h2>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {service.benefices.map((b) => (
+              <div key={b.titre} className="rounded-lg border border-neutral-200 bg-white p-6">
+                <p className="font-bold">{b.titre}</p>
+                <p className="mt-2 text-sm text-muted">{b.texte}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-16">
+        <Container>
+          <h2 className="text-2xl font-extrabold">Notre méthode</h2>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {service.etapes.map((e, i) => (
+              <div key={e.titre} className="rounded-lg border border-neutral-200 p-6">
+                <p className="text-2xl font-extrabold text-accent">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <p className="mt-2 font-bold">{e.titre}</p>
+                <p className="mt-1 text-sm text-muted">{e.texte}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {service.faq.length > 0 && (
+        <section className="bg-soft py-16">
+          <Container className="max-w-3xl">
+            <h2 className="text-2xl font-extrabold">Questions fréquentes</h2>
+            <div className="mt-6 space-y-5">
+              {service.faq.map((f) => (
+                <div key={f.question}>
+                  <p className="font-bold">{f.question}</p>
+                  <p className="mt-1 text-sm text-muted">{f.reponse}</p>
+                </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
+
+      <section className="bg-ink py-14 text-center">
+        <p className="text-2xl font-extrabold text-white">Parlons de votre projet.</p>
+        <div className="mt-5">
+          <Button href={SITE.rdvUrl}>Prendre rendez-vous</Button>
+        </div>
+      </section>
+    </>
+  );
+}
