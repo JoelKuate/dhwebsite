@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
-import { domaines } from "@/data/domaines";
-import { categories, services } from "@/data/services";
+import { poles } from "@/data/poles";
+import { produits } from "@/data/produits";
 import { secteurs } from "@/data/secteurs";
-import { solutions } from "@/data/solutions";
 import { getArticles } from "@/lib/articles";
 
 const BASE = "https://dhcompany.pro";
@@ -10,23 +9,24 @@ const BASE = "https://dhcompany.pro";
 export default function sitemap(): MetadataRoute.Sitemap {
   const statiques = [
     "",
-    "/domaines",
-    "/services",
-    "/solutions",
+    "/expertises",
+    "/souverainete",
     "/secteurs",
+    "/francophonie",
+    "/produits",
+    "/academy",
+    "/ressources",
+    "/realisations",
     "/actualites",
     "/agenda",
-    "/realisations",
     "/a-propos",
     "/contact",
   ];
   return [
     ...statiques.map((p) => ({ url: `${BASE}${p}` })),
-    ...domaines.map((d) => ({ url: `${BASE}/domaines/${d.slug}` })),
-    ...categories.map((c) => ({ url: `${BASE}/services/${c.slug}` })),
-    ...services.map((s) => ({ url: `${BASE}/services/${s.categorie}/${s.slug}` })),
+    ...poles.map((p) => ({ url: `${BASE}/expertises/${p.slug}` })),
+    ...produits.map((p) => ({ url: `${BASE}/produits/${p.slug}` })),
     ...secteurs.map((s) => ({ url: `${BASE}/secteurs/${s.slug}` })),
-    ...solutions.map((s) => ({ url: `${BASE}/solutions/${s.slug}` })),
     ...getArticles().map((a) => ({ url: `${BASE}/actualites/${a.slug}` })),
   ];
 }

@@ -5,49 +5,42 @@ import { SITE } from "@/data/site";
 
 const NAV = [
   {
-    label: "Domaines d'action",
-    href: "/domaines",
+    label: "Expertises",
+    href: "/expertises",
     children: [
-      { label: "Accélérer la compétitivité par l'IA", href: "/domaines/ia-competitivite" },
-      { label: "Réussir la transformation digitale", href: "/domaines/transformation-digitale" },
-      { label: "Sécuriser les organisations", href: "/domaines/cybersecurite" },
-      { label: "Former les talents de demain", href: "/domaines/formation-talents" },
-      { label: "Connecter les territoires", href: "/domaines/connectivite" },
+      { label: "Conseiller — Advisory", href: "/expertises/conseiller" },
+      { label: "Construire — Build & Integrate", href: "/expertises/construire" },
+      { label: "Opérer — Managed Services", href: "/expertises/operer" },
+      { label: "Former — Academy", href: "/expertises/former" },
+      { label: "Investir — Ventures", href: "/expertises/investir" },
     ],
   },
-  {
-    label: "Services",
-    href: "/services",
-    children: [
-      { label: "Expertise", href: "/services/expertise" },
-      { label: "Documents & Outils", href: "/services/documents-outils" },
-      { label: "Développement de marchés", href: "/services/developpement-de-marches" },
-      { label: "Données & Analyse", href: "/services/donnees-analyse" },
-      { label: "Formations", href: "/services/formations" },
-      { label: "Avantages", href: "/services/avantages" },
-    ],
-  },
-  {
-    label: "Solutions",
-    href: "/solutions",
-    children: [
-      { label: "Jurisis — IA juridique", href: "/solutions/jurisis" },
-      { label: "Indibot — 10 000 prompts", href: "/solutions/indibot" },
-    ],
-  },
+  { label: "Souveraineté", href: "/souverainete", children: [] as { label: string; href: string }[] },
   {
     label: "Secteurs",
     href: "/secteurs",
     children: [
-      { label: "Juridique", href: "/secteurs/juridique" },
-      { label: "E-commerce & Retail", href: "/secteurs/ecommerce-retail" },
-      { label: "Finance", href: "/secteurs/finance" },
-      { label: "Associations & ONG", href: "/secteurs/associations-ong" },
-      { label: "Secteur public", href: "/secteurs/secteur-public" },
-      { label: "Éducation", href: "/secteurs/education" },
+      { label: "Santé", href: "/secteurs/sante" },
+      { label: "Industrie 4.0", href: "/secteurs/industrie" },
+      { label: "Secteur public & institutionnel", href: "/secteurs/secteur-public" },
+      { label: "PME & indépendants", href: "/secteurs/pme-independants" },
+      { label: "Droit & professions réglementées", href: "/secteurs/droit" },
+      { label: "Éducation & formation", href: "/secteurs/education" },
     ],
   },
-  { label: "Actualités", href: "/actualites", children: [] as { label: string; href: string }[] },
+  { label: "Francophonie", href: "/francophonie", children: [] },
+  {
+    label: "Produits",
+    href: "/produits",
+    children: [
+      { label: "FormIA — copilote des formateurs", href: "/produits/formia" },
+      { label: "Jurisis — assistant juridique IA", href: "/produits/jurisis" },
+      { label: "Indibot — assistant des indépendants", href: "/produits/indibot" },
+      { label: "ia4africa.org — l'IA en Afrique", href: "/produits/ia4africa" },
+    ],
+  },
+  { label: "Academy", href: "/academy", children: [] },
+  { label: "Ressources", href: "/ressources", children: [] },
 ];
 
 export default function Header() {
@@ -61,10 +54,10 @@ export default function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-6 py-2 text-center text-[12px] md:px-8">
           <span className="hidden h-1.5 w-1.5 rounded-full bg-accent sm:inline-block" />
           <span className="text-neutral-300">
-            Nouveau : Indibot — 10 000 prompts pour booster votre productivité.
+            Cabinet de conseil en IA, souverain — Europe &amp; Afrique. 600+ organisations accompagnées.
           </span>
-          <Link href="/solutions/indibot" className="font-semibold text-white underline-offset-2 hover:underline">
-            Découvrir →
+          <Link href="/souverainete" className="font-semibold text-white underline-offset-2 hover:underline">
+            Notre approche souveraine →
           </Link>
         </div>
       </div>
@@ -76,12 +69,12 @@ export default function Header() {
           </Link>
 
           {/* Desktop */}
-          <nav className="hidden items-center gap-7 lg:flex">
+          <nav className="hidden items-center gap-5 lg:flex">
             {NAV.map((item) => (
               <div key={item.href} className="group relative">
                 <Link
                   href={item.href}
-                  className="flex items-center gap-1 font-display text-[15px] font-semibold text-ink/75 transition-colors hover:text-accent"
+                  className="flex items-center gap-1 whitespace-nowrap font-display text-sm font-semibold text-ink/75 transition-colors hover:text-accent"
                 >
                   {item.label}
                   {item.children.length > 0 && (

@@ -1,85 +1,102 @@
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import PageHero from "@/components/sections/PageHero";
-import EngagementModels from "@/components/sections/EngagementModels";
 import { SITE } from "@/data/site";
 
-export const metadata = { title: "À propos" };
+export const metadata = { title: "À propos & notre modèle" };
+
+const METIERS = [
+  { titre: "Conseil", texte: "Stratégie, gouvernance, architecture, conduite du changement." },
+  { titre: "Intégration & revente", texte: "Déploiement des meilleures technologies, sans réinventer l'existant." },
+  { titre: "Build sur mesure", texte: "Solutions, agents IA, automatisations et applications." },
+  { titre: "Produits propriétaires", texte: "FormIA, Jurisis, Indibot, ia4africa — nos actifs technologiques." },
+];
+
+const TRAJECTOIRE = [
+  "Le conseil et l'intégration génèrent la trésorerie.",
+  "Les services managés génèrent le récurrent.",
+  "Le récurrent finance la R&D.",
+  "La R&D produit des actifs propriétaires.",
+  "Les actifs renforcent le conseil.",
+];
 
 const VALEURS = [
-  {
-    titre: "Exigence",
-    texte: "Nous visons la qualité des plus grands cabinets, avec l'agilité d'une équipe resserrée.",
-  },
-  {
-    titre: "Pédagogie",
-    texte: "Pas de jargon : nous transférons la compétence autant que nous livrons des solutions.",
-  },
-  {
-    titre: "Indépendance",
-    texte: "Nos recommandations servent votre intérêt, jamais la vente d'une techno particulière.",
-  },
-  {
-    titre: "Résultats",
-    texte: "Chaque mission se mesure à son impact réel, concret et durable, sur votre organisation.",
-  },
+  { titre: "Concret", texte: "On livre des systèmes qui tournent, pas des intentions." },
+  { titre: "Souverain", texte: "On protège vos données et votre indépendance technologique." },
+  { titre: "Durable", texte: "On construit pour durer, on forme vos équipes, on transfère la compétence." },
+  { titre: "Honnête", texte: "Pas de survente. On ne réinvente pas ce qui existe déjà." },
 ];
 
 export default function AProposPage() {
   return (
     <>
       <PageHero
-        eyebrow="À propos"
-        title="Le cabinet de transformation numérique des organisations ambitieuses"
-        subtitle="Conseil, réalisation et formation : nous couvrons l'ensemble du cycle numérique, avec l'exigence d'un grand cabinet et la proximité d'un partenaire."
+        eyebrow="À propos & notre modèle"
+        title="Un cabinet hybride : conseil, intégration, build et produits"
+        subtitle="Nous combinons quatre métiers que la plupart des acteurs séparent — adossés à une Academy et à des services managés."
         scene="ai"
-        tint="accent"
       />
 
+      {/* Les 4 métiers */}
       <section className="py-16 md:py-20">
-        <Container className="max-w-3xl space-y-5 text-lg leading-relaxed text-muted">
-          <p>
-            Digital House est né d&apos;une conviction : la transformation numérique ne devrait pas
-            être réservée aux grands groupes. Entreprises, indépendants, associations et institutions
-            méritent le même niveau d&apos;exigence — dans le conseil, la réalisation et la formation.
-          </p>
-          <p>
-            De l&apos;intelligence artificielle à la connectivité Starlink, de l&apos;audit de code à
-            la formation des équipes, nous couvrons l&apos;ensemble du cycle numérique. Nos solutions
-            propriétaires, Jurisis et Indibot, sont nées de cette pratique de terrain.
-          </p>
-          <p>
-            Notre ambition : {SITE.slogan.toLowerCase()} Devenir le cabinet de référence qui fait
-            franchir à chaque organisation son prochain palier technologique.
-          </p>
-        </Container>
-      </section>
-
-      {/* Chiffres */}
-      <section className="relative overflow-hidden bg-ink py-16 text-white">
-        <div className="mesh opacity-40" />
-        <Container className="relative">
-          <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
-            {SITE.stats.map((st) => (
-              <div key={st.label}>
-                <p className="text-4xl font-black tracking-tight text-accent-warm md:text-5xl">
-                  {st.valeur}
-                </p>
-                <p className="mt-2 text-sm text-neutral-400">{st.label}</p>
+        <Container>
+          <p className="eyebrow text-accent">Le modèle</p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight">
+            Quatre métiers, une seule chaîne de valeur
+          </h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {METIERS.map((m, i) => (
+              <div key={m.titre} className="rounded-2xl border border-line p-6">
+                <span className="font-display text-2xl font-black text-accent/30">0{i + 1}</span>
+                <p className="mt-2 font-display text-lg font-extrabold tracking-tight">{m.titre}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{m.texte}</p>
               </div>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* Valeurs */}
-      <section className="py-16 md:py-20">
+      {/* Trajectoire — boucle vertueuse */}
+      <section className="relative overflow-hidden bg-[#070708] py-16 text-white md:py-20">
         <Container>
-          <h2 className="text-3xl font-extrabold tracking-tight">Nos valeurs</h2>
+          <p className="eyebrow text-accent">La trajectoire</p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight">
+            Une boucle vertueuse
+          </h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-5">
+            {TRAJECTOIRE.map((t, i) => (
+              <div key={t} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                <span className="font-display text-xl font-black text-accent">0{i + 1}</span>
+                <p className="mt-2 text-sm text-neutral-300">{t}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Ambition 2035 */}
+      <section className="py-16 md:py-20">
+        <Container className="max-w-3xl">
+          <p className="eyebrow text-accent">Ambition 2035</p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight">
+            Le premier groupe technologique de la Francophonie
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted">
+            Devenir le groupe de référence en IA, data, automatisation, ERP, cloud, cybersécurité,
+            formation, services managés et SaaS — de la stratégie à l&apos;exécution, jusqu&apos;à nos
+            propres actifs, au service de tout l&apos;espace francophone.
+          </p>
+        </Container>
+      </section>
+
+      {/* Valeurs */}
+      <section className="bg-soft py-16 md:py-20">
+        <Container>
+          <p className="eyebrow text-accent">Nos valeurs</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {VALEURS.map((v) => (
               <div key={v.titre} className="rounded-2xl border border-line bg-white p-6">
-                <p className="text-lg font-extrabold tracking-tight">{v.titre}</p>
+                <p className="font-display text-lg font-extrabold tracking-tight">{v.titre}</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{v.texte}</p>
               </div>
             ))}
@@ -87,19 +104,23 @@ export default function AProposPage() {
         </Container>
       </section>
 
-      <EngagementModels />
-
-      <section className="bg-accent py-16 text-center">
+      {/* Partenaires technologiques */}
+      <section className="py-16 md:py-20">
         <Container>
-          <h2 className="text-3xl font-black tracking-tight text-white md:text-4xl">
-            Travaillons ensemble
-          </h2>
-          <p className="mx-auto mt-3 max-w-lg text-white/85">
-            Un premier échange gratuit pour comprendre vos enjeux et tracer la route.
-          </p>
-          <div className="mt-7 flex justify-center">
-            <Button href={SITE.rdvUrl} variant="white" arrow>
-              Prendre rendez-vous
+          <p className="eyebrow text-accent">Partenaires technologiques</p>
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            {SITE.partenaires.map((t) => (
+              <span
+                key={t}
+                className="rounded-full border border-line bg-white px-4 py-1.5 text-sm font-medium"
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+          <div className="mt-10">
+            <Button href="/contact" arrow>
+              Travailler avec nous
             </Button>
           </div>
         </Container>

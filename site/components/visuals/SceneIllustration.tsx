@@ -1,7 +1,7 @@
 // Bibliothèque d'illustrations SVG originales, une scène distincte par thème.
 // Posées sur fond clair/coloré (jamais un bloc noir).
 
-type Scene =
+export type Scene =
   | "ai"
   | "transform"
   | "shield"
@@ -16,20 +16,25 @@ type Scene =
   | "code"
   | "spark";
 
+// Charte : noir (#0c0c0d), orange (#f03e2f), orange chaud (#fdb022), blanc.
+// On alterne dominante orange / dominante noire pour le contraste, sans autre teinte.
+const ACCENT = "#f03e2f";
+const WARM = "#fdb022";
+const INK = "#0c0c0d";
 const PALETTES: Record<Scene, [string, string]> = {
-  ai: ["#f03e2f", "#fdb022"],
-  transform: ["#2f6bff", "#7c5cff"],
-  shield: ["#0e9f6e", "#2f6bff"],
-  learn: ["#7c5cff", "#f03e2f"],
-  signal: ["#2f6bff", "#22d3ee"],
-  scale: ["#f03e2f", "#7c5cff"],
-  cart: ["#fdb022", "#f03e2f"],
-  chart: ["#0e9f6e", "#2f6bff"],
-  heart: ["#f03e2f", "#ff7a45"],
-  building: ["#475569", "#2f6bff"],
-  book: ["#7c5cff", "#2f6bff"],
-  code: ["#0c0c0d", "#2f6bff"],
-  spark: ["#fdb022", "#7c5cff"],
+  ai: [ACCENT, WARM],
+  transform: [INK, ACCENT],
+  shield: [ACCENT, INK],
+  learn: [WARM, ACCENT],
+  signal: [INK, ACCENT],
+  scale: [ACCENT, WARM],
+  cart: [WARM, ACCENT],
+  chart: [INK, ACCENT],
+  heart: [ACCENT, WARM],
+  building: [INK, ACCENT],
+  book: [ACCENT, INK],
+  code: [INK, ACCENT],
+  spark: [WARM, ACCENT],
 };
 
 // slug → scène (variation garantie)
@@ -219,12 +224,7 @@ export default function SceneIllustration({
           <stop offset="0" stopColor={c1} />
           <stop offset="1" stopColor={c2} />
         </linearGradient>
-        <radialGradient id={`blob-${scene}`} cx="0.5" cy="0.45" r="0.6">
-          <stop offset="0" stopColor={c1} stopOpacity="0.22" />
-          <stop offset="1" stopColor={c1} stopOpacity="0" />
-        </radialGradient>
       </defs>
-      <rect x="0" y="0" width="420" height="320" fill={`url(#blob-${scene})`} />
       <ellipse cx="210" cy="165" rx="150" ry="100" stroke={c1} strokeOpacity="0.18" strokeWidth="1.5" />
       <ellipse cx="210" cy="165" rx="100" ry="66" stroke={c2} strokeOpacity="0.22" strokeWidth="1.5" />
       <Motif scene={scene} c1={c1} c2={c2} />

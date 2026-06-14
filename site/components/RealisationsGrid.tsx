@@ -2,12 +2,13 @@
 import { useState } from "react";
 import { realisations } from "@/data/realisations";
 import { secteurs } from "@/data/secteurs";
-import SceneIllustration, { SECTEUR_SCENE } from "@/components/visuals/SceneIllustration";
+import SceneIllustration from "@/components/visuals/SceneIllustration";
 
 export default function RealisationsGrid() {
   const [filtre, setFiltre] = useState<string | null>(null);
   const liste = filtre ? realisations.filter((r) => r.secteur === filtre) : realisations;
   const secteurTitre = (slug: string) => secteurs.find((s) => s.slug === slug)?.titre ?? slug;
+  const secteurScene = (slug: string) => secteurs.find((s) => s.slug === slug)?.scene ?? "spark";
 
   return (
     <>
@@ -40,8 +41,8 @@ export default function RealisationsGrid() {
             key={r.slug}
             className="flex flex-col overflow-hidden rounded-2xl border border-line transition-shadow hover:shadow-lg"
           >
-            <div className="bg-gradient-to-br from-soft to-white">
-              <SceneIllustration scene={SECTEUR_SCENE[r.secteur]} className="h-36 w-full" />
+            <div>
+              <SceneIllustration scene={secteurScene(r.secteur)} className="h-36 w-full" />
             </div>
             <div className="flex flex-1 flex-col p-6">
               <p className="eyebrow text-accent">{secteurTitre(r.secteur)}</p>

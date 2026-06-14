@@ -1,41 +1,36 @@
 import { describe, expect, it } from "vitest";
-import { domaines } from "../data/domaines";
-import { categories, services } from "../data/services";
+import { poles } from "../data/poles";
+import { produits } from "../data/produits";
 import { secteurs } from "../data/secteurs";
-import { solutions } from "../data/solutions";
 import { realisations } from "../data/realisations";
 
-const serviceSlugs = new Set(services.map((s) => s.slug));
-const categorieSlugs = new Set(categories.map((c) => c.slug));
 const secteurSlugs = new Set(secteurs.map((s) => s.slug));
 
 function uniques(slugs: string[]) {
   return new Set(slugs).size === slugs.length;
 }
 
-describe("intégrité des données", () => {
+describe("intégrité des données (modèle cabinet)", () => {
   it("slugs uniques dans chaque collection", () => {
-    expect(uniques(domaines.map((d) => d.slug))).toBe(true);
-    expect(uniques(services.map((s) => s.slug))).toBe(true);
+    expect(uniques(poles.map((p) => p.slug))).toBe(true);
+    expect(uniques(produits.map((p) => p.slug))).toBe(true);
     expect(uniques(secteurs.map((s) => s.slug))).toBe(true);
-    expect(uniques(solutions.map((s) => s.slug))).toBe(true);
     expect(uniques(realisations.map((r) => r.slug))).toBe(true);
   });
 
-  it("chaque service référence une catégorie existante", () => {
-    for (const s of services) expect(categorieSlugs.has(s.categorie), s.slug).toBe(true);
+  it("chaque pôle a une promesse, des practices et des formats", () => {
+    for (const p of poles) {
+      expect(p.promesse.length, p.slug).toBeGreaterThan(0);
+      expect(p.practices.length, p.slug).toBeGreaterThan(0);
+      expect(p.formats.length, p.slug).toBeGreaterThan(0);
+    }
   });
 
-  it("les servicesLies des domaines existent", () => {
-    for (const d of domaines)
-      for (const ref of d.servicesLies)
-        expect(serviceSlugs.has(ref), `${d.slug} -> ${ref}`).toBe(true);
-  });
-
-  it("les servicesPertinents des secteurs existent", () => {
-    for (const s of secteurs)
-      for (const ref of s.servicesPertinents)
-        expect(serviceSlugs.has(ref), `${s.slug} -> ${ref}`).toBe(true);
+  it("chaque secteur a des cas d'usage et des technologies", () => {
+    for (const s of secteurs) {
+      expect(s.casUsage.length, s.slug).toBeGreaterThan(0);
+      expect(s.technologies.length, s.slug).toBeGreaterThan(0);
+    }
   });
 
   it("le secteur de chaque réalisation existe", () => {
@@ -43,9 +38,8 @@ describe("intégrité des données", () => {
   });
 
   it("comptes attendus", () => {
-    expect(domaines).toHaveLength(5);
-    expect(categories).toHaveLength(6);
+    expect(poles).toHaveLength(5);
+    expect(produits).toHaveLength(4);
     expect(secteurs).toHaveLength(6);
-    expect(solutions).toHaveLength(2);
   });
 });

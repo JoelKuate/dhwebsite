@@ -1,17 +1,30 @@
 export const SITE = {
-  nom: "Digital House",
-  slogan: "Embrasser la technologie. Embrasser l'ambition.",
+  nom: "Digital House Company",
+  slogan: "Le cabinet qui rend l'IA concrète, souveraine et durable.",
   sousSlogan:
-    "IA, digitalisation, cybersécurité, formations : nous accompagnons les entreprises et organisations dans toute leur transformation numérique.",
-  email: "contact@dhcompany.pro",
-  rdvUrl: "https://meet.brevo.com/digital-house", // à remplacer par le vrai lien Brevo
-  linkedin: "https://www.linkedin.com/company/digital-house",
-  facebook: "https://www.facebook.com/dhcompany",
-  partenaires: ["Brevo", "Monica", "AIOSEO", "TL;DV", "Vercel", "OpenAI"],
+    "Conseil, intégration, formation et produits — dans toute la Francophonie. De la stratégie à l'exécution, jusqu'à vos propres actifs technologiques.",
+  email: "hello@dhcompany.pro",
+  adresse: "Avenue de la Basilique 385, 1081 Koekelberg, Bruxelles",
+  tva: "BE 0788.226.057",
+  rdvUrl: "https://meet.brevo.com/digital-house", // à remplacer par le vrai lien de prise de rendez-vous
+  linkedin: "https://www.linkedin.com/company/digital-house-company",
+  // Technologies maîtrisées, affichées en bandeau de confiance
+  partenaires: [
+    "OpenAI",
+    "Anthropic",
+    "Microsoft",
+    "Google Cloud",
+    "Databricks",
+    "Odoo",
+    "Mistral AI",
+    "n8n",
+    "Snowflake",
+    "OVHcloud",
+  ],
   stats: [
-    { valeur: "15+", label: "projets réalisés" },
-    { valeur: "7", label: "domaines d'expertise" },
-    { valeur: "3", label: "programmes de formation" },
-    { valeur: "2", label: "solutions IA propriétaires" },
+    { valeur: "600+", label: "organisations accompagnées" },
+    { valeur: "5", label: "pôles, du conseil aux produits" },
+    { valeur: "2", label: "continents : Europe & Afrique" },
+    { valeur: "400M", label: "de francophones, un même marché" },
   ],
 };

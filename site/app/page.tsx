@@ -4,137 +4,105 @@ import Button from "@/components/ui/Button";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import LogoCloud from "@/components/visuals/LogoCloud";
-import BrowserFrame from "@/components/visuals/BrowserFrame";
 import AuroraBackground from "@/components/visuals/AuroraBackground";
-import MockDashboard from "@/components/visuals/MockDashboard";
-import MockChat from "@/components/visuals/MockChat";
-import MockCode from "@/components/visuals/MockCode";
-import FeatureRow from "@/components/sections/FeatureRow";
-import Process from "@/components/sections/Process";
-import Faq from "@/components/sections/Faq";
-import { domaines } from "@/data/domaines";
+import SceneIllustration from "@/components/visuals/SceneIllustration";
+import { poles } from "@/data/poles";
 import { secteurs } from "@/data/secteurs";
-import { solutions } from "@/data/solutions";
+import { produits } from "@/data/produits";
 import { SITE } from "@/data/site";
-
-const GRADIENTS = [
-  "linear-gradient(135deg,#f03e2f,#fdb022)",
-  "linear-gradient(135deg,#2f6bff,#7c5cff)",
-  "linear-gradient(135deg,#0c0c0d,#3a3a3f)",
-  "linear-gradient(135deg,#7c5cff,#f03e2f)",
-  "linear-gradient(135deg,#0e9f6e,#2f6bff)",
-  "linear-gradient(135deg,#fdb022,#f03e2f)",
-];
-
-const DOTS =
-  "radial-gradient(rgba(255,255,255,0.25) 1px, transparent 1px)";
 
 export default function Home() {
   return (
     <>
-      {/* ===== HERO (sombre + aurora animée) ===== */}
+      {/* ===== 1. HERO ===== */}
       <section className="relative overflow-hidden bg-[#070708] text-white">
         <AuroraBackground />
-        <Container className="relative pt-24 pb-16 text-center md:pt-32">
+        <Container className="relative pt-24 pb-20 text-center md:pt-32">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[12px] font-medium text-neutral-300 backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              Cabinet de transformation numérique
+              Cabinet de conseil en IA · souverain · Europe–Afrique
             </span>
-            <h1 className="mx-auto mt-7 max-w-4xl text-5xl font-black leading-[1.02] tracking-tight md:text-7xl">
-              Embrasser la technologie.
-              <br />
-              Embrasser l&apos;
+            <h1 className="mx-auto mt-7 max-w-4xl font-display text-5xl font-black leading-[1.03] tracking-tight md:text-7xl">
+              Le cabinet qui rend l&apos;IA{" "}
               <span className="bg-gradient-to-r from-accent via-[#ff7a45] to-accent-warm bg-clip-text text-transparent">
-                ambition
+                concrète, souveraine et durable
               </span>
               .
             </h1>
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-neutral-300">
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-neutral-300">
               {SITE.sousSlogan}
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <Button href={SITE.rdvUrl} variant="primary" arrow>
-                Prendre rendez-vous
+                Parler de votre projet
               </Button>
-              <Button href="/services" variant="outlineLight">
-                Découvrir nos services
+              <Button href="/expertises" variant="outlineLight">
+                Voir nos expertises
               </Button>
             </div>
-          </Reveal>
-
-          {/* Visuel produit flottant */}
-          <Reveal delay={0.15}>
-            <div className="relative mx-auto mt-16 max-w-4xl">
-              <div className="glow rounded-2xl">
-                <BrowserFrame url="app.digitalhouse.io/insights">
-                  <MockDashboard />
-                </BrowserFrame>
-              </div>
-              {/* petites cartes flottantes */}
-              <div className="float absolute -left-4 top-16 hidden rounded-xl border border-line bg-white px-3 py-2 text-left shadow-xl md:block">
-                <div className="eyebrow text-accent">Cyber</div>
-                <div className="text-sm font-bold text-ink">0 incident</div>
-              </div>
-              <div className="float absolute -right-4 bottom-12 hidden rounded-xl border border-line bg-white px-3 py-2 text-left shadow-xl md:block">
-                <div className="eyebrow text-blue">Formation</div>
-                <div className="text-sm font-bold text-ink">98 % satisfaits</div>
-              </div>
-            </div>
+            <p className="mx-auto mt-8 max-w-2xl text-sm text-neutral-400">
+              600+ organisations accompagnées · partenaire des meilleures technologies · constructeur
+              de ses propres solutions
+            </p>
           </Reveal>
         </Container>
-        {/* fondu vers le contenu */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />
       </section>
 
-      {/* ===== LOGO CLOUD ===== */}
-      <section className="border-y border-line bg-white py-10">
+      {/* ===== 2. PREUVE ===== */}
+      <section className="border-b border-line bg-white py-14">
         <Container>
-          <p className="mb-6 text-center text-xs uppercase tracking-widest text-neutral-400">
-            Ils nous font confiance
-          </p>
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+            {SITE.stats.map((st) => (
+              <div key={st.label}>
+                <p className="font-display text-4xl font-black tracking-tight text-accent">
+                  {st.valeur}
+                </p>
+                <p className="mt-1 text-sm text-muted">{st.label}</p>
+              </div>
+            ))}
+          </div>
         </Container>
-        <LogoCloud />
+        <div className="mt-12">
+          <p className="mb-6 text-center text-xs uppercase tracking-widest text-neutral-400">
+            Technologies maîtrisées
+          </p>
+          <LogoCloud />
+        </div>
       </section>
 
-      {/* ===== DOMAINES (bento) ===== */}
+      {/* ===== 3. LES 5 PÔLES ===== */}
       <section className="py-20 md:py-24">
         <Container>
           <SectionHeading
-            kicker="Domaines d'action"
-            title="Cinq engagements pour votre réussite"
-            subtitle="Une vision claire de la transformation numérique, déclinée en domaines d'action concrets."
+            kicker="Nos expertises"
+            title="Une chaîne de valeur, du conseil aux produits"
+            subtitle="Conseiller, Construire, Opérer, Former, Investir — cinq pôles articulés, avec la souveraineté en couche transversale."
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {domaines.map((d, i) => (
-              <Reveal key={d.slug} delay={i * 0.05} className={i === 0 ? "lg:row-span-2" : ""}>
+            {poles.map((p, i) => (
+              <Reveal key={p.slug} delay={i * 0.05} className={i === 0 ? "lg:row-span-2" : ""}>
                 <Link
-                  href={`/domaines/${d.slug}`}
-                  className={`group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-line p-6 transition-all hover:border-ink/30 hover:shadow-lg ${
+                  href={`/expertises/${p.slug}`}
+                  className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-line transition-all hover:border-ink/30 hover:shadow-lg ${
                     i === 0 ? "bg-ink text-white" : "bg-white"
                   }`}
                 >
-                  <div>
-                    <span
-                      className={`eyebrow ${i === 0 ? "text-accent-warm" : "text-accent"}`}
-                    >
-                      0{i + 1}
+                  <div className="flex items-center justify-between p-6 pb-0">
+                    <span className={`eyebrow ${i === 0 ? "text-accent-warm" : "text-accent"}`}>
+                      Pôle {p.numero} · {p.sous}
                     </span>
-                    <p className={`mt-3 text-xl font-extrabold tracking-tight ${i === 0 ? "md:text-3xl" : ""}`}>
-                      {d.titre}
-                    </p>
+                  </div>
+                  <div className="px-6 pt-3">
+                    <p className="font-display text-2xl font-extrabold tracking-tight">{p.nom}</p>
                     <p className={`mt-2 text-sm ${i === 0 ? "text-neutral-400" : "text-muted"}`}>
-                      {d.accroche}
+                      {p.promesse}
                     </p>
                   </div>
-                  <span
-                    className={`mt-6 inline-flex items-center gap-1.5 text-sm font-semibold ${
-                      i === 0 ? "text-white" : "text-ink"
-                    }`}
-                  >
-                    En savoir plus
-                    <span className="transition-transform group-hover:translate-x-0.5">→</span>
-                  </span>
+                  <div className="mt-auto">
+                    <SceneIllustration scene={p.scene} className={`h-32 w-full ${i === 0 ? "opacity-90" : ""}`} />
+                  </div>
                 </Link>
               </Reveal>
             ))}
@@ -142,155 +110,90 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ===== FEATURE ROWS ===== */}
-      <div className="border-t border-line">
-        <FeatureRow
-          eyebrow="Intelligence Artificielle"
-          title="L'IA qui travaille pour vous, pas l'inverse"
-          text="Nous concevons des assistants et automatisations sur mesure, déployés sur vos données et intégrés à vos outils. Résultat : du temps libéré et des décisions mieux informées."
-          bullets={[
-            "Automatisation des tâches répétitives",
-            "Assistants métiers entraînés sur vos contenus",
-            "Gouvernance et formation des équipes incluses",
-          ]}
-          visual={
-            <BrowserFrame url="app.digitalhouse.io/ia">
-              <MockDashboard />
-            </BrowserFrame>
-          }
-          ctaHref="/services/expertise/intelligence-artificielle"
-          ctaLabel="Explorer l'expertise IA"
-        />
-      </div>
-
-      <div className="bg-soft">
-        <FeatureRow
-          reversed
-          eyebrow="LegalTech · Jurisis"
-          title="Des réponses juridiques sourcées, en quelques secondes"
-          text="Jurisis, notre IA juridique, accélère la recherche et la production documentaire des professionnels du droit — avec des citations systématiques et une confidentialité totale."
-          bullets={[
-            "Réponses citant systématiquement leurs sources",
-            "Langage naturel, sans syntaxe particulière",
-            "Architecture pensée pour la confidentialité",
-          ]}
-          visual={
-            <BrowserFrame url="jurisis.digitalhouse.io">
-              <MockChat />
-            </BrowserFrame>
-          }
-          ctaHref="/solutions/jurisis"
-          ctaLabel="Découvrir Jurisis"
-        />
-      </div>
-
-      <div className="border-t border-line">
-        <FeatureRow
-          eyebrow="Software & Développement"
-          title="Des sites et applications taillés pour la performance"
-          text="Sites vitrines, e-commerce, applications métiers : un code moderne et maintenable, des performances et un référencement au rendez-vous dès la conception."
-          bullets={[
-            "Technologies modernes (Next.js, React)",
-            "SEO et performance natifs",
-            "Une base évolutive qui grandit avec vous",
-          ]}
-          visual={
-            <BrowserFrame url="code.digitalhouse.io">
-              <MockCode />
-            </BrowserFrame>
-          }
-          ctaHref="/services/expertise/software-developpement"
-          ctaLabel="Voir le service"
-        />
-      </div>
-
-      {/* ===== MÉTHODE ===== */}
-      <div className="border-t border-line">
-        <Process />
-      </div>
-
-      {/* ===== STATS ===== */}
-      <section className="relative overflow-hidden bg-ink py-20 text-white">
-        <div className="mesh opacity-40" />
-        <Container className="relative">
-          <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
-            {SITE.stats.map((st) => (
-              <Reveal key={st.label}>
-                <p className="text-4xl font-black tracking-tight text-accent-warm md:text-5xl">
-                  {st.valeur}
-                </p>
-                <p className="mt-2 text-sm text-neutral-400">{st.label}</p>
-              </Reveal>
-            ))}
+      {/* ===== 4. SOUVERAINETÉ ===== */}
+      <section className="bg-soft py-20 md:py-24">
+        <Container>
+          <div className="overflow-hidden rounded-3xl border border-accent/20 bg-accent/[0.04] p-8 md:grid md:grid-cols-[1.4fr_1fr] md:items-center md:gap-10 md:p-12">
+            <div>
+              <p className="eyebrow text-accent">Couche transversale</p>
+              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight md:text-4xl">
+                Souverain par défaut
+              </h2>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
+                La souveraineté n&apos;oppose pas performance et indépendance : elle s&apos;organise.
+                Architecture hybride, conformité AI Act, RGPD, NIS2 / CyFun, IA souveraine — chaque
+                donnée au bon endroit, selon sa sensibilité.
+              </p>
+              <div className="mt-7">
+                <Button href="/souverainete" variant="dark" arrow>
+                  Demander un audit de souveraineté
+                </Button>
+              </div>
+            </div>
+            <div className="mt-8 hidden md:mt-0 md:block">
+              <SceneIllustration scene="shield" className="w-full" />
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* ===== SOLUTIONS (sombre) ===== */}
+      {/* ===== 5. EUROPE–AFRIQUE ===== */}
       <section className="relative overflow-hidden bg-[#070708] py-20 text-white md:py-24">
         <AuroraBackground />
-        <Container className="relative">
-          <SectionHeading
-            kicker="Solutions"
-            title="Nos produits phares"
-            subtitle="Deux solutions propriétaires nées de notre pratique de terrain."
-            dark
-          />
-          <div className="grid gap-5 md:grid-cols-2">
-            {solutions.map((s, i) => (
-              <Reveal key={s.slug} delay={i * 0.08}>
-                <Link
-                  href={`/solutions/${s.slug}`}
-                  className="group relative block overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur transition-all hover:border-white/25 hover:bg-white/[0.06]"
-                >
-                  <div
-                    className="absolute right-0 top-0 h-40 w-40 rounded-full opacity-30 blur-2xl transition-opacity group-hover:opacity-60"
-                    style={{
-                      background: i === 0 ? "var(--color-accent)" : "var(--color-blue)",
-                    }}
-                  />
-                  <div className="relative">
-                    <span className="eyebrow text-accent">
-                      {i === 0 ? "IA juridique" : "Productivité"}
-                    </span>
-                    <p className="mt-3 text-3xl font-black tracking-tight">{s.nom}</p>
-                    <p className="mt-3 max-w-sm text-neutral-400">{s.accroche}</p>
-                    <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold">
-                      {s.cta.label}
-                      <span className="transition-transform group-hover:translate-x-0.5">→</span>
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
+        <Container className="relative grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <p className="eyebrow text-accent">La Francophonie</p>
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight md:text-4xl">
+              Un marché de 400 millions de personnes, une même langue
+            </h2>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-neutral-300">
+              Là où les grands cabinets raisonnent par pays, nous adoptons la Francophonie comme
+              marché. Un cœur opérationnel Europe–Afrique — Bruxelles et Douala — articule
+              l&apos;exigence réglementaire européenne avec la croissance numérique africaine.
+            </p>
+            <div className="mt-7">
+              <Button href="/francophonie" variant="outlineLight">
+                Notre vision francophone
+              </Button>
+            </div>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              { v: "Bruxelles", d: "Europe — conseil & souveraineté" },
+              { v: "Douala", d: "Afrique — transfert & ancrage" },
+              { v: "400M", d: "francophones, un même marché" },
+              { v: "2050", d: "jusqu'à 700M attendus" },
+            ].map((c) => (
+              <div key={c.v} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+                <p className="font-display text-2xl font-black text-accent-warm">{c.v}</p>
+                <p className="mt-1 text-sm text-neutral-400">{c.d}</p>
+              </div>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* ===== SECTEURS (avec images) ===== */}
-      <section className="bg-soft py-20 md:py-24">
+      {/* ===== 6. SECTEURS ===== */}
+      <section className="py-20 md:py-24">
         <Container>
           <SectionHeading
             kicker="Secteurs"
-            title="Nous parlons le langage de votre métier"
-            subtitle="Six secteurs où nous cumulons réalisations et expertise."
+            title="Une expertise par industrie"
+            subtitle="Six secteurs où nous combinons enjeux métier, cas d'usage et technologies."
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {secteurs.map((s, i) => (
-              <Reveal key={s.slug} delay={i * 0.05}>
+              <Reveal key={s.slug} delay={i * 0.04}>
                 <Link
                   href={`/secteurs/${s.slug}`}
-                  className="group relative block h-44 overflow-hidden rounded-2xl"
-                  style={{ background: GRADIENTS[i % GRADIENTS.length] }}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-line transition-all hover:border-ink/30 hover:shadow-lg"
                 >
-                  <span
-                    className="absolute inset-0 transition-transform duration-500 group-hover:scale-110"
-                    style={{ backgroundImage: DOTS, backgroundSize: "16px 16px" }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/55 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-5">
-                    <span className="text-lg font-bold text-white drop-shadow-sm">{s.titre}</span>
-                    <span className="text-white transition-transform group-hover:translate-x-1">→</span>
+                  <div>
+                    <SceneIllustration scene={s.scene} className="h-32 w-full" />
+                  </div>
+                  <div className="flex items-center justify-between p-6">
+                    <span className="font-display text-lg font-bold">{s.titre}</span>
+                    <span className="text-accent transition-transform group-hover:translate-x-1">→</span>
                   </div>
                 </Link>
               </Reveal>
@@ -299,26 +202,93 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ===== FAQ ===== */}
-      <Faq />
+      {/* ===== 7. PRODUITS ===== */}
+      <section className="bg-soft py-20 md:py-24">
+        <Container>
+          <SectionHeading
+            kicker="Produits — Ventures"
+            title="Nos propres actifs technologiques"
+            subtitle="On conseille, on intègre, et on construit nos propres outils."
+          />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {produits.map((p, i) => (
+              <Reveal key={p.slug} delay={i * 0.05}>
+                <Link
+                  href={`/produits/${p.slug}`}
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all hover:border-ink/30 hover:shadow-lg"
+                >
+                  <div>
+                    <SceneIllustration scene={p.scene} className="h-28 w-full" />
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <span className="eyebrow text-accent">{p.categorie}</span>
+                    <p className="mt-2 font-display text-xl font-extrabold tracking-tight">{p.nom}</p>
+                    <p className="mt-2 flex-1 text-sm text-muted">{p.accroche}</p>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
 
-      {/* ===== CTA FINAL ===== */}
+      {/* ===== 8. NOTRE MODÈLE ===== */}
+      <section className="py-20 md:py-24">
+        <Container>
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <div>
+              <p className="eyebrow text-accent">Notre modèle</p>
+              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight md:text-4xl">
+                Un cabinet hybride, une boucle vertueuse
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed text-muted">
+                Le conseil et l&apos;intégration génèrent la trésorerie. Les services managés génèrent
+                le récurrent. Le récurrent finance la R&D. La R&D produit des actifs. Les actifs
+                renforcent le conseil.
+              </p>
+              <div className="mt-7">
+                <Button href="/a-propos" arrow>
+                  Découvrir notre modèle
+                </Button>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { t: "Conseil", d: "Stratégie & gouvernance" },
+                { t: "Intégration", d: "Les meilleures technos" },
+                { t: "Build", d: "Agents & sur mesure" },
+                { t: "Produits", d: "Nos actifs propres" },
+              ].map((m) => (
+                <div key={m.t} className="rounded-2xl border border-line p-6">
+                  <p className="font-display text-lg font-extrabold tracking-tight">{m.t}</p>
+                  <p className="mt-1 text-sm text-muted">{m.d}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ===== 9. CTA FINAL ===== */}
       <section className="relative overflow-hidden bg-accent py-20 text-center md:py-24">
         <div className="grain" />
         <Container className="relative">
-          <h2 className="mx-auto max-w-2xl text-4xl font-black tracking-tight text-white md:text-5xl">
-            Prêt à transformer votre organisation ?
+          <h2 className="mx-auto max-w-2xl font-display text-4xl font-black tracking-tight text-white md:text-5xl">
+            De la stratégie à l&apos;exécution, jusqu&apos;à vos propres actifs.
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-white/85">
             Premier échange gratuit et sans engagement. Parlons de vos objectifs.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button href={SITE.rdvUrl} variant="white" arrow>
-              Prendre rendez-vous
+              Parler de votre projet
             </Button>
-            <Button href="/realisations" variant="ghost">
-              <span className="text-white">Voir nos réalisations</span>
-            </Button>
+            <a
+              href={`mailto:${SITE.email}`}
+              className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              {SITE.email}
+            </a>
           </div>
         </Container>
       </section>

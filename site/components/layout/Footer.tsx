@@ -3,38 +3,33 @@ import { SITE } from "@/data/site";
 
 const COLS = [
   {
+    titre: "Expertises",
+    liens: [
+      { label: "Conseiller — Advisory", href: "/expertises/conseiller" },
+      { label: "Construire — Build & Integrate", href: "/expertises/construire" },
+      { label: "Opérer — Managed Services", href: "/expertises/operer" },
+      { label: "Former — Academy", href: "/expertises/former" },
+      { label: "Investir — Ventures", href: "/expertises/investir" },
+    ],
+  },
+  {
     titre: "Cabinet",
     liens: [
-      { label: "À propos", href: "/a-propos" },
-      { label: "Réalisations", href: "/realisations" },
-      { label: "Actualités", href: "/actualites" },
-      { label: "Agenda", href: "/agenda" },
-      { label: "Contact", href: "/contact" },
+      { label: "Souveraineté", href: "/souverainete" },
+      { label: "Francophonie", href: "/francophonie" },
+      { label: "Secteurs", href: "/secteurs" },
+      { label: "À propos & modèle", href: "/a-propos" },
+      { label: "Ressources", href: "/ressources" },
     ],
   },
   {
-    titre: "Expertise",
+    titre: "Produits & Academy",
     liens: [
-      { label: "Intelligence Artificielle", href: "/services/expertise/intelligence-artificielle" },
-      { label: "Digitalisation & UX", href: "/services/expertise/digitalisation-ux" },
-      { label: "Software & Développement", href: "/services/expertise/software-developpement" },
-      { label: "Cybersécurité", href: "/services/expertise/cybersecurite-service" },
-    ],
-  },
-  {
-    titre: "Services",
-    liens: [
-      { label: "Formations", href: "/services/formations" },
-      { label: "Données & Analyse", href: "/services/donnees-analyse" },
-      { label: "Développement de marchés", href: "/services/developpement-de-marches" },
-      { label: "Avantages partenaires", href: "/services/avantages" },
-    ],
-  },
-  {
-    titre: "Solutions",
-    liens: [
-      { label: "Jurisis", href: "/solutions/jurisis" },
-      { label: "Indibot", href: "/solutions/indibot" },
+      { label: "FormIA", href: "/produits/formia" },
+      { label: "Jurisis", href: "/produits/jurisis" },
+      { label: "Indibot", href: "/produits/indibot" },
+      { label: "ia4africa.org", href: "/produits/ia4africa" },
+      { label: "Academy", href: "/academy" },
     ],
   },
 ];
@@ -47,38 +42,41 @@ export default function Footer() {
         {/* Bandeau CTA */}
         <div className="grid gap-6 border-b border-white/10 py-14 md:grid-cols-2 md:items-end">
           <div>
-            <p className="text-2xl font-extrabold tracking-tight text-white md:text-3xl">
-              Prêt à passer au niveau supérieur ?
+            <p className="font-display text-2xl font-extrabold tracking-tight text-white md:text-3xl">
+              Parlons de votre projet.
             </p>
             <p className="mt-2 max-w-md text-sm">
-              Recevez nos analyses sur l&apos;IA et la transformation numérique, une fois par mois.
+              De la stratégie à l&apos;exécution, jusqu&apos;à vos propres actifs. Premier échange
+              gratuit et sans engagement.
             </p>
           </div>
-          <form className="flex w-full max-w-md gap-2 md:justify-self-end">
-            <input
-              type="email"
-              required
-              placeholder="vous@entreprise.com"
-              aria-label="Adresse e-mail"
-              className="w-full rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-neutral-500 focus:border-white/40 focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="whitespace-nowrap rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#d8341f]"
+          <div className="flex flex-wrap gap-3 md:justify-end">
+            <Link
+              href={SITE.rdvUrl}
+              className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#d8341f]"
             >
-              S&apos;abonner
-            </button>
-          </form>
+              Parler de votre projet
+            </Link>
+            <a
+              href={`mailto:${SITE.email}`}
+              className="rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              {SITE.email}
+            </a>
+          </div>
         </div>
 
         {/* Colonnes */}
-        <div className="grid gap-10 py-14 md:grid-cols-5">
-          <div className="md:col-span-1">
-            <p className="text-lg font-extrabold text-white">
+        <div className="grid gap-10 py-14 md:grid-cols-4">
+          <div>
+            <p className="font-display text-lg font-extrabold text-white">
               Digital House<span className="text-accent">.</span>
             </p>
-            <p className="mt-3 text-sm leading-relaxed">
-              Cabinet de transformation numérique. {SITE.slogan}
+            <p className="mt-3 text-sm leading-relaxed">{SITE.slogan}</p>
+            <p className="mt-4 text-xs leading-relaxed text-neutral-500">
+              {SITE.adresse}
+              <br />
+              TVA {SITE.tva}
             </p>
             <div className="mt-5 flex gap-3">
               <a
@@ -87,13 +85,6 @@ export default function Footer() {
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-white/40 hover:text-white"
               >
                 in
-              </a>
-              <a
-                href={SITE.facebook}
-                aria-label="Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-white/40 hover:text-white"
-              >
-                f
               </a>
             </div>
           </div>
@@ -114,7 +105,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-2 border-t border-white/10 py-6 text-xs md:flex-row md:items-center md:justify-between">
-          <span>© {new Date().getFullYear()} Digital House. Tous droits réservés.</span>
+          <span>© {new Date().getFullYear()} Digital House Company. Tous droits réservés.</span>
           <div className="flex gap-5">
             <a href={`mailto:${SITE.email}`} className="hover:text-white">
               {SITE.email}

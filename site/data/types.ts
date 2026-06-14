@@ -22,15 +22,19 @@ export interface Service {
   benefices: { titre: string; texte: string }[];
   etapes: { titre: string; texte: string }[];
   faq: { question: string; reponse: string }[];
+  pourQui?: string[]; // profils d'organisations concernées
+  livrables?: string[]; // ce que le client reçoit concrètement
 }
+
+import type { Scene } from "@/components/visuals/SceneIllustration";
 
 export interface Secteur {
   slug: string;
   titre: string;
   enjeux: string;
-  servicesPertinents: string[]; // slugs de services
-  etudeDeCas: { titre: string; texte: string };
-  temoignage: { citation: string; auteur: string };
+  casUsage: string[];
+  technologies: string[];
+  scene: Scene;
 }
 
 export interface Solution {
