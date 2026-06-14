@@ -54,7 +54,8 @@ export default function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-6 py-2 text-center text-[12px] md:px-8">
           <span className="hidden h-1.5 w-1.5 rounded-full bg-accent sm:inline-block" />
           <span className="text-neutral-300">
-            Cabinet de conseil en IA, souverain — Europe &amp; Afrique. 600+ organisations accompagnées.
+            Cabinet de conseil en IA, souverain — au service de toute la Francophonie. 600+
+            organisations accompagnées.
           </span>
           <Link href="/souverainete" className="font-semibold text-white underline-offset-2 hover:underline">
             Notre approche souveraine →
@@ -119,7 +120,7 @@ export default function Header() {
             </Link>
             <Link
               href={SITE.rdvUrl}
-              className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#d8341f] hover:shadow-md"
+              className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#2b8fe6] hover:shadow-md"
             >
               Prendre rendez-vous
             </Link>

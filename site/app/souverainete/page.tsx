@@ -34,7 +34,7 @@ export default function SouverainetePage() {
   return (
     <>
       {/* Hero sombre */}
-      <section className="relative overflow-hidden bg-[#070708] py-20 text-white md:py-28">
+      <section className="relative overflow-hidden bg-[#0b1d3a] py-20 text-white md:py-28">
         <AuroraBackground />
         <Container className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div>

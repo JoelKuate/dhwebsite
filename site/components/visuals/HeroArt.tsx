@@ -1,10 +1,10 @@
 // Illustration abstraite originale, déclinable par teinte. Aucune dépendance externe.
 const PALETTES: Record<string, [string, string]> = {
-  accent: ["#f03e2f", "#fdb022"],
+  accent: ["#3ea6ff", "#7cc7ff"],
   blue: ["#2f6bff", "#7c5cff"],
-  violet: ["#7c5cff", "#f03e2f"],
+  violet: ["#7c5cff", "#3ea6ff"],
   green: ["#0e9f6e", "#2f6bff"],
-  ink: ["#3a3a3f", "#0c0c0d"],
+  ink: ["#3a3a3f", "#0b1d3a"],
 };
 
 export default function HeroArt({

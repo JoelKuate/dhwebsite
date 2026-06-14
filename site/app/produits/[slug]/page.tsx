@@ -87,7 +87,7 @@ export default async function ProduitPage({ params }: { params: Promise<{ slug: 
         </Container>
       </section>
 
-      <section className="relative overflow-hidden bg-[#070708] py-16 text-center text-white">
+      <section className="relative overflow-hidden bg-[#0b1d3a] py-16 text-center text-white">
         <Container>
           <h2 className="font-display text-2xl font-black tracking-tight md:text-3xl">
             Découvrir {produit.nom}

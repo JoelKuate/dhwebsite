@@ -109,7 +109,7 @@ export default async function PolePage({ params }: { params: Promise<{ pole: str
       </section>
 
       {/* CTA + pôle suivant */}
-      <section className="relative overflow-hidden bg-[#070708] py-16 text-white">
+      <section className="relative overflow-hidden bg-[#0b1d3a] py-16 text-white">
         <Container className="flex flex-col items-center gap-6 text-center">
           <h2 className="font-display text-2xl font-black tracking-tight md:text-3xl">
             Un projet pour le pôle {p.nom} ?

@@ -6,10 +6,10 @@ import { getArticles } from "@/lib/articles";
 export const metadata = { title: "Actualités" };
 
 const GRADIENTS = [
-  "linear-gradient(135deg,#f03e2f,#fdb022)",
+  "linear-gradient(135deg,#3ea6ff,#7cc7ff)",
   "linear-gradient(135deg,#2f6bff,#7c5cff)",
   "linear-gradient(135deg,#0e9f6e,#2f6bff)",
-  "linear-gradient(135deg,#7c5cff,#f03e2f)",
+  "linear-gradient(135deg,#7c5cff,#3ea6ff)",
 ];
 const DOTS = "radial-gradient(rgba(255,255,255,0.25) 1px, transparent 1px)";
 

@@ -57,7 +57,7 @@ export default function AProposPage() {
       </section>
 
       {/* Trajectoire — boucle vertueuse */}
-      <section className="relative overflow-hidden bg-[#070708] py-16 text-white md:py-20">
+      <section className="relative overflow-hidden bg-[#0b1d3a] py-16 text-white md:py-20">
         <Container>
           <p className="eyebrow text-accent">La trajectoire</p>
           <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight">

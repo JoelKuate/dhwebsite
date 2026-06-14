@@ -80,7 +80,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={statut === "envoi"}
-        className="rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-[#d8341f] disabled:opacity-60"
+        className="rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-[#2b8fe6] disabled:opacity-60"
       >
         {statut === "envoi" ? "Envoi en cours…" : "Envoyer le message"}
       </button>

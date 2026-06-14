@@ -55,8 +55,32 @@ export default function FrancophoniePage() {
         </Container>
       </section>
 
+      {/* Cinq continents */}
+      <section className="py-16 md:py-20">
+        <Container>
+          <p className="eyebrow text-accent">Un espace, cinq continents</p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight">
+            La Francophonie ne s&apos;arrête pas à une région
+          </h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {[
+              { z: "Europe", d: "Belgique, France, Suisse, Luxembourg" },
+              { z: "Afrique", d: "Maghreb, Afrique subsaharienne" },
+              { z: "Amériques", d: "Québec, Canada francophone" },
+              { z: "Caraïbes", d: "Haïti, Antilles" },
+              { z: "Océan Indien", d: "et autres relais francophones" },
+            ].map((c) => (
+              <div key={c.z} className="rounded-2xl border border-line p-6">
+                <p className="font-display text-lg font-extrabold tracking-tight">{c.z}</p>
+                <p className="mt-1 text-sm text-muted">{c.d}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
       {/* Cœur opérationnel */}
-      <section className="relative overflow-hidden bg-[#070708] py-16 text-white md:py-20">
+      <section className="relative overflow-hidden bg-[#0b1d3a] py-16 text-white md:py-20">
         <Container>
           <p className="eyebrow text-accent">Le cœur opérationnel</p>
           <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight">

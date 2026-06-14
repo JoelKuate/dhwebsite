@@ -53,7 +53,7 @@ export default function Footer() {
           <div className="flex flex-wrap gap-3 md:justify-end">
             <Link
               href={SITE.rdvUrl}
-              className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#d8341f]"
+              className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#2b8fe6]"
             >
               Parler de votre projet
             </Link>

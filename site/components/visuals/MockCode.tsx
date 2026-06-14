@@ -10,7 +10,7 @@ export default function MockCode() {
     { indent: 0, tokens: [["text-ink", "}"]] },
   ];
   return (
-    <div className="bg-[#0f0f11] p-5 font-mono text-[11px] leading-6">
+    <div className="bg-[#0b1d3a] p-5 font-mono text-[11px] leading-6">
       {lines.map((l, i) => (
         <div key={i} className="flex">
           <span className="w-6 select-none text-right text-neutral-600">{i + 1}</span>

@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <>
       {/* ===== 1. HERO ===== */}
-      <section className="relative overflow-hidden bg-[#070708] text-white">
+      <section className="relative overflow-hidden bg-[#0b1d3a] text-white">
         <AuroraBackground />
         <Container className="relative pt-24 pb-20 text-center md:pt-32">
           <Reveal>
@@ -25,7 +25,7 @@ export default function Home() {
             </span>
             <h1 className="mx-auto mt-7 max-w-4xl font-display text-5xl font-black leading-[1.03] tracking-tight md:text-7xl">
               Le cabinet qui rend l&apos;IA{" "}
-              <span className="bg-gradient-to-r from-accent via-[#ff7a45] to-accent-warm bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-accent via-[#7cc7ff] to-accent-warm bg-clip-text text-transparent">
                 concrète, souveraine et durable
               </span>
               .
@@ -137,19 +137,20 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* ===== 5. EUROPE–AFRIQUE ===== */}
-      <section className="relative overflow-hidden bg-[#070708] py-20 text-white md:py-24">
+      {/* ===== 5. FRANCOPHONIE ===== */}
+      <section className="relative overflow-hidden bg-[#0b1d3a] py-20 text-white md:py-24">
         <AuroraBackground />
         <Container className="relative grid items-center gap-10 lg:grid-cols-2">
           <div>
             <p className="eyebrow text-accent">La Francophonie</p>
             <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight md:text-4xl">
-              Un marché de 400 millions de personnes, une même langue
+              Un cabinet pour tout l&apos;espace francophone
             </h2>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-neutral-300">
-              Là où les grands cabinets raisonnent par pays, nous adoptons la Francophonie comme
-              marché. Un cœur opérationnel Europe–Afrique — Bruxelles et Douala — articule
-              l&apos;exigence réglementaire européenne avec la croissance numérique africaine.
+              Près de 400 millions de francophones, sur cinq continents — Europe, Afrique, Amériques,
+              Caraïbes, Océan Indien. Là où les grands cabinets raisonnent par pays, nous adoptons la
+              Francophonie comme marché : une même langue, des besoins convergents. Notre cœur
+              opérationnel Europe–Afrique (Bruxelles, Douala) en est la base et la preuve.
             </p>
             <div className="mt-7">
               <Button href="/francophonie" variant="outlineLight">
@@ -159,9 +160,9 @@ export default function Home() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {[
-              { v: "Bruxelles", d: "Europe — conseil & souveraineté" },
-              { v: "Douala", d: "Afrique — transfert & ancrage" },
+              { v: "5", d: "continents francophones" },
               { v: "400M", d: "francophones, un même marché" },
+              { v: "4ᵉ", d: "langue la plus parlée au monde" },
               { v: "2050", d: "jusqu'à 700M attendus" },
             ].map((c) => (
               <div key={c.v} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">

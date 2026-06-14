@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const styles = {
-  primary: "bg-accent text-white shadow-sm hover:bg-[#d8341f] hover:shadow-md",
+  primary: "bg-accent text-white shadow-sm hover:bg-[#2b8fe6] hover:shadow-md",
   dark: "bg-ink text-white hover:bg-black",
   outline: "border border-line text-ink hover:border-ink hover:bg-soft",
   outlineLight: "border border-white/25 text-white hover:bg-white/10",
