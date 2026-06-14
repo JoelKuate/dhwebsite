@@ -2,6 +2,7 @@ import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import SceneIllustration from "@/components/visuals/SceneIllustration";
 import AuroraBackground from "@/components/visuals/AuroraBackground";
+import TechBackground from "@/components/visuals/TechBackground";
 import { SITE } from "@/data/site";
 
 export const metadata = {
@@ -34,11 +35,12 @@ export default function SouverainetePage() {
   return (
     <>
       {/* Hero sombre */}
-      <section className="relative overflow-hidden bg-[#0b1d3a] py-20 text-white md:py-28">
+      <section className="relative overflow-hidden bg-[#0a1a30] py-20 text-white md:py-28">
         <AuroraBackground />
+        <TechBackground />
         <Container className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <p className="eyebrow text-accent">Page signature</p>
+            <p className="eyebrow text-[#7cc7ff]">Souveraineté &amp; confiance</p>
             <h1 className="mt-4 font-display text-4xl font-black tracking-tight md:text-6xl md:leading-[1.04]">
               Souverain par défaut.
             </h1>
@@ -54,7 +56,7 @@ export default function SouverainetePage() {
             </div>
           </div>
           <div className="hidden lg:block">
-            <SceneIllustration scene="shield" className="w-full" />
+            <SceneIllustration scene="shield" tone="light" className="w-full" />
           </div>
         </Container>
       </section>

@@ -1,6 +1,8 @@
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import SceneIllustration from "@/components/visuals/SceneIllustration";
+import AuroraBackground from "@/components/visuals/AuroraBackground";
+import TechBackground from "@/components/visuals/TechBackground";
 import { SITE } from "@/data/site";
 
 export const metadata = {
@@ -30,14 +32,16 @@ const GEO = [
 export default function FrancophoniePage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line bg-white py-16 md:py-24">
-        <Container className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <section className="relative overflow-hidden bg-[#0a1a30] py-20 text-white md:py-28">
+        <AuroraBackground />
+        <TechBackground />
+        <Container className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <p className="eyebrow text-accent">Page signature</p>
+            <p className="eyebrow text-[#7cc7ff]">La Francophonie</p>
             <h1 className="mt-4 font-display text-4xl font-black tracking-tight md:text-6xl md:leading-[1.04]">
               Un cabinet pour toute la Francophonie
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-neutral-300">
               Le français est la 4ᵉ langue la plus parlée au monde — près de 400 millions de
               locuteurs, et jusqu&apos;à 700 millions attendus en 2050. Là où les grands cabinets
               raisonnent par pays et où les acteurs locaux restent enfermés dans une région, nous
@@ -50,7 +54,7 @@ export default function FrancophoniePage() {
             </div>
           </div>
           <div className="hidden lg:block">
-            <SceneIllustration scene="signal" className="w-full" />
+            <SceneIllustration scene="signal" tone="light" className="w-full" />
           </div>
         </Container>
       </section>

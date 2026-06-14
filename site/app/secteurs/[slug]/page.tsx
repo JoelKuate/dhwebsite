@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import SceneIllustration from "@/components/visuals/SceneIllustration";
+import AuroraBackground from "@/components/visuals/AuroraBackground";
+import TechBackground from "@/components/visuals/TechBackground";
 import { secteurs } from "@/data/secteurs";
 import { SITE } from "@/data/site";
 
@@ -22,14 +24,16 @@ export default async function SecteurPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line bg-white py-16 md:py-24">
-        <Container className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+      <section className="relative overflow-hidden bg-[#0a1a30] py-20 text-white md:py-28">
+        <AuroraBackground />
+        <TechBackground />
+        <Container className="relative grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <p className="eyebrow text-accent">Secteur</p>
-            <h1 className="mt-4 text-4xl font-black tracking-tight md:text-6xl md:leading-[1.04]">
+            <p className="eyebrow text-[#7cc7ff]">Secteur</p>
+            <h1 className="mt-4 font-display text-4xl font-black tracking-tight md:text-6xl md:leading-[1.04]">
               {secteur.titre}
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{secteur.enjeux}</p>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-neutral-300">{secteur.enjeux}</p>
             <div className="mt-8">
               <Button href={SITE.rdvUrl} arrow>
                 Parler de votre projet
@@ -37,7 +41,7 @@ export default async function SecteurPage({ params }: { params: Promise<{ slug: 
             </div>
           </div>
           <div className="hidden lg:block">
-            <SceneIllustration scene={secteur.scene} className="w-full" />
+            <SceneIllustration scene={secteur.scene} tone="light" className="w-full" />
           </div>
         </Container>
       </section>

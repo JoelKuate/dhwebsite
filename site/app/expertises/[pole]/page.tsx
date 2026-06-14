@@ -3,6 +3,8 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import SceneIllustration from "@/components/visuals/SceneIllustration";
+import AuroraBackground from "@/components/visuals/AuroraBackground";
+import TechBackground from "@/components/visuals/TechBackground";
 import { poles } from "@/data/poles";
 import { SITE } from "@/data/site";
 
@@ -27,17 +29,19 @@ export default async function PolePage({ params }: { params: Promise<{ pole: str
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-line bg-white py-16 md:py-24">
-        <Container className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+      <section className="relative overflow-hidden bg-[#0a1a30] py-20 text-white md:py-28">
+        <AuroraBackground />
+        <TechBackground />
+        <Container className="relative grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <p className="eyebrow text-accent">
+            <p className="eyebrow text-[#7cc7ff]">
               Pôle {p.numero} · {p.sous}
             </p>
             <h1 className="mt-4 font-display text-4xl font-black tracking-tight md:text-6xl md:leading-[1.04]">
               {p.nom}
             </h1>
-            <p className="mt-5 max-w-xl text-xl font-semibold text-ink/90">{p.promesse}</p>
-            <p className="mt-3 max-w-xl text-lg leading-relaxed text-muted">{p.description}</p>
+            <p className="mt-5 max-w-xl text-xl font-semibold text-neutral-100">{p.promesse}</p>
+            <p className="mt-3 max-w-xl text-lg leading-relaxed text-neutral-300">{p.description}</p>
             <div className="mt-8">
               <Button href={SITE.rdvUrl} arrow>
                 Parler de votre projet
@@ -45,7 +49,7 @@ export default async function PolePage({ params }: { params: Promise<{ pole: str
             </div>
           </div>
           <div className="hidden lg:block">
-            <SceneIllustration scene={p.scene} className="w-full" />
+            <SceneIllustration scene={p.scene} tone="light" className="w-full" />
           </div>
         </Container>
       </section>

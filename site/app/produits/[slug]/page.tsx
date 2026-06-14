@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import SceneIllustration from "@/components/visuals/SceneIllustration";
+import AuroraBackground from "@/components/visuals/AuroraBackground";
+import TechBackground from "@/components/visuals/TechBackground";
 import { produits } from "@/data/produits";
 
 export function generateStaticParams() {
@@ -21,14 +23,16 @@ export default async function ProduitPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line bg-white py-16 md:py-24">
-        <Container className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+      <section className="relative overflow-hidden bg-[#0a1a30] py-20 text-white md:py-28">
+        <AuroraBackground />
+        <TechBackground />
+        <Container className="relative grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <p className="eyebrow text-accent">{produit.categorie}</p>
+            <p className="eyebrow text-[#7cc7ff]">{produit.categorie}</p>
             <h1 className="mt-4 font-display text-5xl font-black tracking-tight md:text-7xl">
               {produit.nom}
             </h1>
-            <p className="mt-4 max-w-xl text-xl font-semibold text-ink/90">{produit.accroche}</p>
+            <p className="mt-4 max-w-xl text-xl font-semibold text-neutral-200">{produit.accroche}</p>
             <div className="mt-8">
               <Button href={produit.cta.href} arrow>
                 {produit.cta.label}
@@ -36,7 +40,7 @@ export default async function ProduitPage({ params }: { params: Promise<{ slug: 
             </div>
           </div>
           <div className="hidden lg:block">
-            <SceneIllustration scene={produit.scene} className="w-full" />
+            <SceneIllustration scene={produit.scene} tone="light" className="w-full" />
           </div>
         </Container>
       </section>

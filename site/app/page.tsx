@@ -5,6 +5,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import LogoCloud from "@/components/visuals/LogoCloud";
 import AuroraBackground from "@/components/visuals/AuroraBackground";
+import TechBackground from "@/components/visuals/TechBackground";
 import SceneIllustration from "@/components/visuals/SceneIllustration";
 import { poles } from "@/data/poles";
 import { secteurs } from "@/data/secteurs";
@@ -17,6 +18,7 @@ export default function Home() {
       {/* ===== 1. HERO ===== */}
       <section className="relative overflow-hidden bg-[#0b1d3a] text-white">
         <AuroraBackground />
+        <TechBackground />
         <Container className="relative pt-24 pb-20 text-center md:pt-32">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[12px] font-medium text-neutral-300 backdrop-blur">
@@ -101,7 +103,11 @@ export default function Home() {
                     </p>
                   </div>
                   <div className="mt-auto">
-                    <SceneIllustration scene={p.scene} className={`h-32 w-full ${i === 0 ? "opacity-90" : ""}`} />
+                    <SceneIllustration
+                      scene={p.scene}
+                      tone={i === 0 ? "light" : "navy"}
+                      className="h-32 w-full"
+                    />
                   </div>
                 </Link>
               </Reveal>
@@ -140,6 +146,7 @@ export default function Home() {
       {/* ===== 5. FRANCOPHONIE ===== */}
       <section className="relative overflow-hidden bg-[#0b1d3a] py-20 text-white md:py-24">
         <AuroraBackground />
+        <TechBackground />
         <Container className="relative grid items-center gap-10 lg:grid-cols-2">
           <div>
             <p className="eyebrow text-accent">La Francophonie</p>
