@@ -12,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/expertises",
     "/souverainete",
     "/secteurs",
-    "/francophonie",
     "/produits",
     "/academy",
     "/ressources",

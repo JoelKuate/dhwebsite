@@ -8,22 +8,21 @@ export const metadata = { title: "Agenda" };
 const EVENEMENTS = [
   {
     date: "Chaque 1er mardi du mois",
-    titre: "Session d'info — Découvrir l'IA générative",
+    titre: "Briefing dirigeant - Comprendre l'IA generative",
     lieu: "En ligne",
-    texte:
-      "Une heure pour comprendre ce que l'IA peut (vraiment) apporter à votre organisation. Gratuit.",
+    texte: "Une heure pour distinguer hype, risques et opportunites concretes pour votre organisation.",
   },
   {
     date: "Chaque 3e jeudi du mois",
-    titre: "Atelier pratique — Prompting professionnel",
+    titre: "Atelier pratique - Prompting professionnel",
     lieu: "En ligne",
-    texte: "Atelier hands-on : repartez avec des prompts opérationnels pour votre métier.",
+    texte: "Un atelier hands-on pour repartir avec des prompts, routines et workflows utilisables.",
   },
   {
     date: "Sur demande",
-    titre: "Réseau d'apprentissage — Dirigeants & IA",
-    lieu: "Présentiel",
-    texte: "Échanges entre pairs sur les déploiements IA réels, animés par nos experts.",
+    titre: "Comite transformation - Dirigeants & IA",
+    lieu: "Presentiel ou hybride",
+    texte: "Un format entre pairs pour cadrer gouvernance, budget, priorites et adoption.",
   },
 ];
 
@@ -32,32 +31,33 @@ export default function AgendaPage() {
     <>
       <PageHero
         eyebrow="Agenda"
-        title="Sessions d'info, ateliers et rencontres"
-        subtitle="Inscrivez-vous via la prise de rendez-vous — nous vous confirmerons les prochaines dates."
+        title="Briefings, ateliers et rencontres pour passer a l'action."
+        subtitle="Des formats courts pour comprendre, tester et engager vos equipes sur l'IA, la data, la cybersecurite et la transformation."
         scene="learn"
-        tint="violet"
       />
-      <section className="py-16 md:py-20">
+      <section className="bg-white py-20 text-ink md:py-24">
         <Container>
-          <div className="space-y-4">
-            {EVENEMENTS.map((e) => (
-              <div
+          <div className="space-y-px overflow-hidden border border-line bg-line">
+            {EVENEMENTS.map((e, index) => (
+              <article
                 key={e.titre}
-                className="rounded-2xl border border-line p-6 transition-shadow hover:shadow-md md:flex md:items-center md:justify-between"
+                className="grid gap-5 bg-white p-6 transition-colors hover:bg-black hover:text-white md:grid-cols-[180px_1fr_auto] md:items-center"
               >
                 <div>
-                  <p className="eyebrow text-accent">
-                    {e.date} · {e.lieu}
-                  </p>
-                  <p className="mt-2 text-lg font-bold">{e.titre}</p>
-                  <p className="mt-1 text-sm text-muted">{e.texte}</p>
+                  <span className="font-mono text-sm font-bold text-accent">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <p className="mt-2 text-xs text-muted">{e.date}</p>
+                  <p className="text-xs text-muted">{e.lieu}</p>
                 </div>
-                <div className="mt-4 md:mt-0 md:pl-6">
-                  <Button href={SITE.rdvUrl} variant="outline">
-                    S&apos;inscrire
-                  </Button>
+                <div>
+                  <p className="font-display text-2xl font-black">{e.titre}</p>
+                  <p className="mt-2 text-sm leading-7 text-muted">{e.texte}</p>
                 </div>
-              </div>
+                <Button href={SITE.rdvUrl} variant="outline">
+                  S&apos;inscrire
+                </Button>
+              </article>
             ))}
           </div>
         </Container>

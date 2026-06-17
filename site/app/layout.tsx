@@ -28,11 +28,11 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://dhcompany.pro"),
   title: {
-    default: "Digital House — Cabinet de transformation numérique",
+    default: "Digital House - Cabinet de transformation IA",
     template: "%s | Digital House",
   },
   description:
-    "IA, digitalisation, cybersécurité, formations : Digital House accompagne les entreprises et organisations dans toute leur transformation numérique.",
+    "IA, data, cloud, cybersecurite et formation : Digital House accompagne les entreprises dans leur transformation numerique.",
   openGraph: {
     type: "website",
     locale: "fr_FR",

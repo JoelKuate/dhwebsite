@@ -5,41 +5,39 @@ import { SITE } from "@/data/site";
 
 const NAV = [
   {
-    label: "Expertises",
+    label: "Services",
     href: "/expertises",
     children: [
-      { label: "Conseiller — Advisory", href: "/expertises/conseiller" },
-      { label: "Construire — Build & Integrate", href: "/expertises/construire" },
-      { label: "Opérer — Managed Services", href: "/expertises/operer" },
-      { label: "Former — Academy", href: "/expertises/former" },
-      { label: "Investir — Ventures", href: "/expertises/investir" },
+      { label: "Strategie & advisory", href: "/expertises/conseiller" },
+      { label: "IA, data & integration", href: "/expertises/construire" },
+      { label: "Managed services", href: "/expertises/operer" },
+      { label: "Academy & adoption", href: "/expertises/former" },
+      { label: "Ventures & produits", href: "/expertises/investir" },
     ],
   },
-  { label: "Souveraineté", href: "/souverainete", children: [] as { label: string; href: string }[] },
   {
-    label: "Secteurs",
+    label: "Industries",
     href: "/secteurs",
     children: [
-      { label: "Santé", href: "/secteurs/sante" },
+      { label: "Sante", href: "/secteurs/sante" },
       { label: "Industrie 4.0", href: "/secteurs/industrie" },
-      { label: "Secteur public & institutionnel", href: "/secteurs/secteur-public" },
-      { label: "PME & indépendants", href: "/secteurs/pme-independants" },
-      { label: "Droit & professions réglementées", href: "/secteurs/droit" },
-      { label: "Éducation & formation", href: "/secteurs/education" },
+      { label: "Secteur public", href: "/secteurs/secteur-public" },
+      { label: "PME & independants", href: "/secteurs/pme-independants" },
+      { label: "Droit", href: "/secteurs/droit" },
+      { label: "Education", href: "/secteurs/education" },
     ],
   },
-  { label: "Francophonie", href: "/francophonie", children: [] },
+  { label: "Souverainete", href: "/souverainete", children: [] },
   {
     label: "Produits",
     href: "/produits",
     children: [
-      { label: "FormIA — copilote des formateurs", href: "/produits/formia" },
-      { label: "Jurisis — assistant juridique IA", href: "/produits/jurisis" },
-      { label: "Indibot — assistant des indépendants", href: "/produits/indibot" },
-      { label: "ia4africa.org — l'IA en Afrique", href: "/produits/ia4africa" },
+      { label: "FormIA", href: "/produits/formia" },
+      { label: "Jurisis", href: "/produits/jurisis" },
+      { label: "Indibot", href: "/produits/indibot" },
+      { label: "ia4africa.org", href: "/produits/ia4africa" },
     ],
   },
-  { label: "Academy", href: "/academy", children: [] },
   { label: "Ressources", href: "/ressources", children: [] },
 ];
 
@@ -48,39 +46,33 @@ export default function Header() {
   const [openSub, setOpenSub] = useState<string | null>(null);
 
   return (
-    <div className="sticky top-0 z-50">
-      {/* Barre d'annonce */}
-      <div className="bg-ink text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-6 py-2 text-center text-[12px] md:px-8">
-          <span className="hidden h-1.5 w-1.5 rounded-full bg-accent sm:inline-block" />
-          <span className="text-neutral-300">
-            Cabinet de conseil en IA, souverain — au service de toute la Francophonie. 600+
-            organisations accompagnées.
-          </span>
-          <Link href="/souverainete" className="font-semibold text-white underline-offset-2 hover:underline">
-            Notre approche souveraine →
+    <div className="sticky top-0 z-50 bg-black text-white">
+      <div className="border-b border-white/10 bg-black">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 text-[12px] md:px-10 lg:px-14">
+          <span className="text-neutral-400">Digital House Company / AI, data, cyber, cloud</span>
+          <Link href="/contact" className="hidden font-semibold text-accent hover:text-accent-warm sm:block">
+            Contact
           </Link>
         </div>
       </div>
 
-      <header className="border-b border-line bg-white/80 backdrop-blur-md">
+      <header className="border-b border-white/10 bg-black/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:px-10 lg:px-14">
-          <Link href="/" className="font-display text-xl font-extrabold tracking-tight">
+          <Link href="/" className="font-display text-xl font-extrabold">
             Digital House<span className="text-accent">.</span>
           </Link>
 
-          {/* Desktop */}
           <nav className="hidden items-center gap-5 lg:flex">
             {NAV.map((item) => (
               <div key={item.href} className="group relative">
                 <Link
                   href={item.href}
-                  className="flex items-center gap-1 whitespace-nowrap font-display text-sm font-semibold text-ink/75 transition-colors hover:text-accent"
+                  className="flex items-center gap-1 whitespace-nowrap font-display text-[15px] font-black uppercase text-neutral-300 transition-colors hover:text-white"
                 >
                   {item.label}
                   {item.children.length > 0 && (
                     <svg
-                      className="mt-0.5 opacity-50 transition-transform group-hover:rotate-180"
+                      className="mt-0.5 opacity-60 transition-transform group-hover:rotate-180"
                       width="9"
                       height="9"
                       viewBox="0 0 24 24"
@@ -94,12 +86,12 @@ export default function Header() {
                 </Link>
                 {item.children.length > 0 && (
                   <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
-                    <div className="w-80 rounded-2xl border border-line bg-white p-2 shadow-xl shadow-ink/5">
+                    <div className="w-80 border border-white/10 bg-[#0d0d12] p-2 shadow-xl shadow-black/40">
                       {item.children.map((c) => (
                         <Link
                           key={c.href}
                           href={c.href}
-                          className="block rounded-xl px-3.5 py-2.5 text-sm text-muted transition-colors hover:bg-soft hover:text-ink"
+                          className="block px-3.5 py-2.5 text-sm font-semibold uppercase text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
                         >
                           {c.label}
                         </Link>
@@ -112,53 +104,39 @@ export default function Header() {
           </nav>
 
           <div className="hidden items-center gap-4 lg:flex">
-            <Link
-              href="/contact"
-              className="font-display text-[15px] font-semibold text-ink/75 hover:text-accent"
-            >
-              Contact
+            <Link href="/actualites" className="font-display text-[15px] font-black uppercase text-neutral-300 hover:text-white">
+              Insights
             </Link>
             <Link
               href={SITE.rdvUrl}
-              className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#2b8fe6] hover:shadow-md"
+              className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#8700d4]"
             >
-              Prendre rendez-vous
+              Rendez-vous
             </Link>
           </div>
 
-          {/* Mobile toggle */}
-          <button
-            className="lg:hidden"
-            onClick={() => setOpen(!open)}
-            aria-label="Menu"
-            aria-expanded={open}
-          >
-            <span className="block h-0.5 w-6 bg-ink" />
-            <span className="mt-1.5 block h-0.5 w-6 bg-ink" />
-            <span className="mt-1.5 block h-0.5 w-6 bg-ink" />
+          <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
+            <span className="block h-0.5 w-6 bg-white" />
+            <span className="mt-1.5 block h-0.5 w-6 bg-white" />
+            <span className="mt-1.5 block h-0.5 w-6 bg-white" />
           </button>
         </div>
 
-        {/* Mobile menu */}
         {open && (
-          <nav className="max-h-[80vh] overflow-y-auto border-t border-line bg-white px-5 pb-6 lg:hidden">
+          <nav className="max-h-[80vh] overflow-y-auto border-t border-white/10 bg-black px-5 pb-6 lg:hidden">
             {NAV.map((item) => (
-              <div key={item.href} className="border-b border-line/70 py-3">
+              <div key={item.href} className="border-b border-white/10 py-3">
                 <div className="flex items-center justify-between">
-                  <Link
-                    href={item.href}
-                    className="font-display text-base font-semibold"
-                    onClick={() => setOpen(false)}
-                  >
+                  <Link href={item.href} className="font-display text-lg font-black uppercase" onClick={() => setOpen(false)}>
                     {item.label}
                   </Link>
                   {item.children.length > 0 && (
                     <button
                       onClick={() => setOpenSub(openSub === item.href ? null : item.href)}
                       aria-label={`Ouvrir ${item.label}`}
-                      className="px-2 text-xl leading-none text-muted"
+                      className="px-2 text-xl leading-none text-neutral-400"
                     >
-                      {openSub === item.href ? "−" : "+"}
+                      {openSub === item.href ? "-" : "+"}
                     </button>
                   )}
                 </div>
@@ -167,7 +145,7 @@ export default function Header() {
                     <Link
                       key={c.href}
                       href={c.href}
-                      className="mt-2 block pl-3 text-sm text-muted"
+                      className="mt-2 block pl-3 text-sm font-semibold uppercase text-neutral-400"
                       onClick={() => setOpen(false)}
                     >
                       {c.label}

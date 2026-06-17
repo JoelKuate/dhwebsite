@@ -3,6 +3,8 @@ import { poles } from "../data/poles";
 import { produits } from "../data/produits";
 import { secteurs } from "../data/secteurs";
 import { realisations } from "../data/realisations";
+import { HOME_REINVENTION } from "../data/site";
+import { corporateServices } from "../data/services";
 
 const secteurSlugs = new Set(secteurs.map((s) => s.slug));
 
@@ -41,5 +43,20 @@ describe("intégrité des données (modèle cabinet)", () => {
     expect(poles).toHaveLength(5);
     expect(produits).toHaveLength(4);
     expect(secteurs).toHaveLength(6);
+  });
+
+  it("la home reinvention expose les blocs corporate attendus", () => {
+    expect(HOME_REINVENTION.services).toHaveLength(6);
+    expect(HOME_REINVENTION.signals).toHaveLength(4);
+    expect(HOME_REINVENTION.valueCases).toHaveLength(4);
+    expect(HOME_REINVENTION.palette.accent).toBe("#a100ff");
+  });
+
+  it("les services corporate couvrent les offres de transformation attendues", () => {
+    expect(corporateServices).toHaveLength(16);
+    expect(corporateServices.map((s) => s.slug)).toContain("ia-data");
+    expect(corporateServices.map((s) => s.slug)).toContain("cloud-plateformes");
+    expect(corporateServices.map((s) => s.slug)).toContain("supply-chain");
+    expect(corporateServices.every((s) => s.offerings.length >= 3)).toBe(true);
   });
 });

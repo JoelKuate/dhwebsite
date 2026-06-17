@@ -3,90 +3,80 @@ import { SITE } from "@/data/site";
 
 const COLS = [
   {
-    titre: "Expertises",
+    titre: "Services",
     liens: [
-      { label: "Conseiller — Advisory", href: "/expertises/conseiller" },
-      { label: "Construire — Build & Integrate", href: "/expertises/construire" },
-      { label: "Opérer — Managed Services", href: "/expertises/operer" },
-      { label: "Former — Academy", href: "/expertises/former" },
-      { label: "Investir — Ventures", href: "/expertises/investir" },
+      { label: "Strategie & advisory", href: "/expertises/conseiller" },
+      { label: "IA, data & integration", href: "/expertises/construire" },
+      { label: "Cybersecurite & souverainete", href: "/souverainete" },
+      { label: "Managed services", href: "/expertises/operer" },
+      { label: "Academy", href: "/academy" },
     ],
   },
   {
     titre: "Cabinet",
     liens: [
-      { label: "Souveraineté", href: "/souverainete" },
-      { label: "Francophonie", href: "/francophonie" },
       { label: "Secteurs", href: "/secteurs" },
-      { label: "À propos & modèle", href: "/a-propos" },
+      { label: "A propos & modele", href: "/a-propos" },
+      { label: "Realisations", href: "/realisations" },
       { label: "Ressources", href: "/ressources" },
     ],
   },
   {
-    titre: "Produits & Academy",
+    titre: "Produits",
     liens: [
       { label: "FormIA", href: "/produits/formia" },
       { label: "Jurisis", href: "/produits/jurisis" },
       { label: "Indibot", href: "/produits/indibot" },
       { label: "ia4africa.org", href: "/produits/ia4africa" },
-      { label: "Academy", href: "/academy" },
     ],
   },
 ];
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-ink text-neutral-400">
-      <div className="mesh opacity-30" />
+    <footer className="relative overflow-hidden bg-black text-neutral-400">
       <div className="relative mx-auto max-w-7xl px-6 md:px-10 lg:px-14">
-        {/* Bandeau CTA */}
-        <div className="grid gap-6 border-b border-white/10 py-14 md:grid-cols-2 md:items-end">
+        <div className="grid gap-8 border-b border-white/10 py-16 md:grid-cols-[1.2fr_0.8fr] md:items-end">
           <div>
-            <p className="font-display text-2xl font-extrabold tracking-tight text-white md:text-3xl">
-              Parlons de votre projet.
-            </p>
-            <p className="mt-2 max-w-md text-sm">
-              De la stratégie à l&apos;exécution, jusqu&apos;à vos propres actifs. Premier échange
-              gratuit et sans engagement.
+            <p className="eyebrow text-accent">Digital House Company</p>
+            <p className="mt-4 max-w-2xl font-display text-4xl font-black leading-tight text-white md:text-5xl">
+              Transformer l&apos;IA en avantage operationnel durable.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 md:justify-end">
             <Link
               href={SITE.rdvUrl}
-              className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#2b8fe6]"
+              className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#8700d4]"
             >
               Parler de votre projet
             </Link>
             <a
               href={`mailto:${SITE.email}`}
-              className="rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+              className="rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
             >
               {SITE.email}
             </a>
           </div>
         </div>
 
-        {/* Colonnes */}
         <div className="grid gap-10 py-14 md:grid-cols-4">
           <div>
             <p className="font-display text-lg font-extrabold text-white">
               Digital House<span className="text-accent">.</span>
             </p>
-            <p className="mt-3 text-sm leading-relaxed">{SITE.slogan}</p>
-            <p className="mt-4 text-xs leading-relaxed text-neutral-500">
+            <p className="mt-3 text-sm leading-7">{SITE.slogan}</p>
+            <p className="mt-4 text-xs leading-6 text-neutral-500">
               {SITE.adresse}
               <br />
               TVA {SITE.tva}
             </p>
-            <div className="mt-5 flex gap-3">
-              <a
-                href={SITE.linkedin}
-                aria-label="LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-white/40 hover:text-white"
-              >
-                in
-              </a>
-            </div>
+            <a
+              href={SITE.linkedin}
+              aria-label="LinkedIn"
+              className="mt-5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 transition-colors hover:border-white/40 hover:text-white"
+            >
+              in
+            </a>
           </div>
           {COLS.map((col) => (
             <div key={col.titre}>
@@ -105,13 +95,13 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-2 border-t border-white/10 py-6 text-xs md:flex-row md:items-center md:justify-between">
-          <span>© {new Date().getFullYear()} Digital House Company. Tous droits réservés.</span>
+          <span>Copyright {new Date().getFullYear()} Digital House Company. Tous droits reserves.</span>
           <div className="flex gap-5">
             <a href={`mailto:${SITE.email}`} className="hover:text-white">
               {SITE.email}
             </a>
             <Link href="/contact" className="hover:text-white">
-              Mentions légales
+              Mentions legales
             </Link>
           </div>
         </div>

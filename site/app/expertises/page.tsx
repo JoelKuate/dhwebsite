@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import PageHero from "@/components/sections/PageHero";
+import CorporateServices from "@/components/sections/CorporateServices";
 import SceneIllustration from "@/components/visuals/SceneIllustration";
 import Button from "@/components/ui/Button";
 import { poles } from "@/data/poles";
@@ -13,75 +14,80 @@ export default function ExpertisesPage() {
     <>
       <PageHero
         eyebrow="Expertises"
-        title="Une chaîne de valeur, du conseil aux produits"
-        subtitle="Conseiller, Construire, Opérer, Former, Investir — cinq pôles articulés, avec la souveraineté en couche transversale."
+        title="Les capacites d'un cabinet de transformation, l'agilite d'une equipe terrain."
+        subtitle="Strategie, IA, data, cloud, cyber, experience client, operations, learning et services manages : Digital House couvre la chaine complete de la reinvention numerique."
         scene="code"
       />
 
-      <section className="py-16 md:py-20">
+      <CorporateServices />
+
+      <section className="bg-black py-20 text-white md:py-24">
         <Container>
-          {/* Chaîne de valeur */}
-          <p className="eyebrow text-accent">Conseiller → Construire → Opérer → Former → Investir</p>
-          <div className="mt-8 space-y-5">
+          <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+            <div>
+              <p className="eyebrow text-accent">Notre chaine de valeur</p>
+              <h2 className="mt-4 font-display text-4xl font-black leading-tight md:text-5xl">
+                Cinq poles pour passer du cadrage a l&apos;operation.
+              </h2>
+            </div>
+            <p className="max-w-2xl text-lg leading-8 text-neutral-300">
+              Les services corporate se branchent sur cinq poles simples : conseiller, construire,
+              operer, former et investir. Cette organisation garde les missions lisibles et les
+              responsabilites claires. Elle nous permet aussi de passer d&apos;un diagnostic a une mise
+              en production sans changer d&apos;interlocuteur a chaque etape : les memes arbitrages de
+              valeur, de securite, de donnees et d&apos;adoption restent visibles tout au long de la
+              mission.
+            </p>
+          </div>
+
+          <div className="mt-12 space-y-px overflow-hidden border border-white/10 bg-white/10">
             {poles.map((p) => (
               <Link
                 key={p.slug}
                 href={`/expertises/${p.slug}`}
-                className="group grid grid-cols-1 overflow-hidden rounded-2xl border border-line transition-all hover:border-ink/30 hover:shadow-lg md:grid-cols-[200px_1fr_220px]"
+                className="group grid grid-cols-1 bg-black transition-colors hover:bg-white hover:text-black md:grid-cols-[180px_1fr_220px]"
               >
-                <div className="flex items-center gap-4 border-b border-line p-7 md:border-b-0 md:border-r">
-                  <span className="font-display text-4xl font-black text-accent/25">{p.numero}</span>
+                <div className="flex items-center gap-4 border-b border-white/10 p-7 md:border-b-0 md:border-r">
+                  <span className="font-mono text-4xl font-black text-accent">{p.numero}</span>
                   <div>
-                    <p className="font-display text-xl font-extrabold tracking-tight">{p.nom}</p>
-                    <p className="text-xs text-muted">{p.sous}</p>
+                    <p className="font-display text-xl font-black">{p.nom}</p>
+                    <p className="text-xs text-neutral-500 group-hover:text-black/60">{p.sous}</p>
                   </div>
                 </div>
                 <div className="flex flex-col justify-center p-7">
-                  <p className="font-semibold text-ink/90">{p.promesse}</p>
-                  <p className="mt-2 text-sm text-muted">{p.description}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold">
-                    Découvrir le pôle
-                    <span className="transition-transform group-hover:translate-x-0.5">→</span>
+                  <p className="font-semibold">{p.promesse}</p>
+                  <p className="mt-2 text-sm leading-6 text-neutral-400 group-hover:text-black/65">
+                    {p.description}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+                    Decouvrir le pole
+                    <span className="transition-transform group-hover:translate-x-0.5">-&gt;</span>
                   </span>
                 </div>
                 <div className="hidden md:block">
-                  <SceneIllustration scene={p.scene} className="h-full w-full" />
+                  <SceneIllustration scene={p.scene} tone="light" className="h-full w-full" />
                 </div>
               </Link>
             ))}
           </div>
-
-          {/* Souveraineté transversale */}
-          <div className="mt-10 rounded-2xl border border-accent/20 bg-accent/[0.04] p-7 md:flex md:items-center md:justify-between">
-            <div>
-              <p className="eyebrow text-accent">Couche transversale</p>
-              <p className="mt-2 font-display text-xl font-extrabold tracking-tight">
-                Souveraineté & confiance
-              </p>
-              <p className="mt-1 max-w-xl text-sm text-muted">
-                Présente dans chaque pôle : arbitrage hyperscalers / solutions souveraines, conformité
-                AI Act, RGPD, NIS2 / CyFun.
-              </p>
-            </div>
-            <div className="mt-4 md:mt-0">
-              <Button href="/souverainete" variant="dark" arrow>
-                Voir la page Souveraineté
-              </Button>
-            </div>
-          </div>
         </Container>
       </section>
 
-      <section className="relative overflow-hidden bg-[#0b1d3a] py-16 text-center text-white">
-        <Container>
-          <h2 className="font-display text-2xl font-black tracking-tight md:text-3xl">
-            De la stratégie à l&apos;exécution, jusqu&apos;à vos propres actifs.
-          </h2>
-          <div className="mt-6 flex justify-center">
-            <Button href={SITE.rdvUrl} arrow>
-              Parler de votre projet
-            </Button>
+      <section className="dh-cta-violet relative overflow-hidden py-16">
+        <Container className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <p className="eyebrow">Souverainete & confiance</p>
+            <h2 className="mt-3 font-display text-3xl font-black md:text-4xl">
+              Une couche transversale sur chaque mission.
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-6">
+              Arbitrage hyperscalers / solutions souveraines, AI Act, RGPD, NIS2, cybersecurite,
+              architecture et gouvernance des donnees.
+            </p>
           </div>
+          <Button href={SITE.rdvUrl} variant="dark" arrow>
+            Parler de votre projet
+          </Button>
         </Container>
       </section>
     </>

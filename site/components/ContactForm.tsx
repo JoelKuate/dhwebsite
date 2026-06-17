@@ -33,12 +33,12 @@ export default function ContactForm() {
       }
     } catch {
       setStatut("erreur");
-      setErreur("Impossible d'envoyer le message. Réessayez ou écrivez-nous directement.");
+      setErreur("Impossible d'envoyer le message. Reessayez ou ecrivez-nous directement.");
     }
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form onSubmit={onSubmit} className="space-y-5">
       <div>
         <label htmlFor="nom" className="text-sm font-semibold">
           Nom
@@ -47,7 +47,7 @@ export default function ContactForm() {
           id="nom"
           name="nom"
           required
-          className="mt-1 w-full rounded-md border border-neutral-300 px-4 py-3 text-sm focus:border-ink focus:outline-none"
+          className="mt-2 w-full border border-line bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-accent"
           placeholder="Votre nom"
         />
       </div>
@@ -60,7 +60,7 @@ export default function ContactForm() {
           name="email"
           type="email"
           required
-          className="mt-1 w-full rounded-md border border-neutral-300 px-4 py-3 text-sm focus:border-ink focus:outline-none"
+          className="mt-2 w-full border border-line bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-accent"
           placeholder="vous@entreprise.com"
         />
       </div>
@@ -72,21 +72,21 @@ export default function ContactForm() {
           id="message"
           name="message"
           required
-          rows={5}
-          className="mt-1 w-full rounded-md border border-neutral-300 px-4 py-3 text-sm focus:border-ink focus:outline-none"
-          placeholder="Parlez-nous de votre projet…"
+          rows={6}
+          className="mt-2 w-full border border-line bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-accent"
+          placeholder="Decrivez votre objectif, votre contexte et vos contraintes."
         />
       </div>
       <button
         type="submit"
         disabled={statut === "envoi"}
-        className="rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-[#2b8fe6] disabled:opacity-60"
+        className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#8700d4] disabled:opacity-60"
       >
-        {statut === "envoi" ? "Envoi en cours…" : "Envoyer le message"}
+        {statut === "envoi" ? "Envoi en cours..." : "Envoyer le message"}
       </button>
       {statut === "ok" && (
         <p className="text-sm font-medium text-green-700">
-          Message envoyé — nous revenons vers vous sous 24h ouvrées.
+          Message envoye. Nous revenons vers vous sous 24h ouvrees.
         </p>
       )}
       {statut === "erreur" && <p className="text-sm font-medium text-accent">{erreur}</p>}

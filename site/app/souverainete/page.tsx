@@ -1,113 +1,94 @@
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
-import SceneIllustration from "@/components/visuals/SceneIllustration";
-import AuroraBackground from "@/components/visuals/AuroraBackground";
-import TechBackground from "@/components/visuals/TechBackground";
+import PageHero from "@/components/sections/PageHero";
 import { SITE } from "@/data/site";
 
 export const metadata = {
-  title: "Souveraineté & confiance",
+  title: "Souverainete & confiance",
   description:
-    "Audit de souveraineté, architecture hybride, conformité AI Act, RGPD, NIS2 / CyFun et IA souveraine.",
+    "Audit de souverainete, architecture hybride, cybersecurite, conformite AI Act, RGPD, NIS2 et IA souveraine.",
 };
 
 const OFFRE = [
   {
-    titre: "Audit de souveraineté et de dépendance",
-    texte: "Où sont vos données, sous quelle juridiction, avec quels risques — et quel plan d'action.",
+    titre: "Audit de souverainete et dependance",
+    texte: "Cartographier les donnees, fournisseurs, juridictions, risques, couts caches et scenarios de reprise de controle.",
   },
   {
     titre: "Architecture hybride",
-    texte:
-      "Hyperscalers pour les charges non sensibles, solutions souveraines (OVHcloud, Mistral, déploiements privés) pour les données critiques.",
+    texte: "Combiner hyperscalers, cloud europeen, open-weight models et deploiements prives selon la sensibilite des usages.",
   },
   {
-    titre: "Conformité réglementaire",
-    texte: "AI Act, RGPD, NIS2 / CyFun, critères de souveraineté des marchés publics.",
+    titre: "Cybersecurite & resilience",
+    texte: "Durcir les environnements, surveiller les dependances, preparer les incidents et aligner la securite avec NIS2.",
   },
   {
-    titre: "IA souveraine",
-    texte: "Déploiement privé de modèles (Mistral, open-weight), RAG sur infrastructure maîtrisée.",
+    titre: "Conformite IA & donnees",
+    texte: "Structurer AI Act, RGPD, gouvernance des donnees, documentation, controles et politiques internes.",
   },
 ];
 
 export default function SouverainetePage() {
   return (
     <>
-      {/* Hero sombre */}
-      <section className="relative overflow-hidden bg-[#0a1a30] py-20 text-white md:py-28">
-        <AuroraBackground />
-        <TechBackground />
-        <Container className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <p className="eyebrow text-[#7cc7ff]">Souveraineté &amp; confiance</p>
-            <h1 className="mt-4 font-display text-4xl font-black tracking-tight md:text-6xl md:leading-[1.04]">
-              Souverain par défaut.
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-neutral-300">
-              La dépendance numérique a un coût stratégique et financier. La souveraineté n&apos;oppose
-              pas performance et indépendance : elle s&apos;organise. Chaque donnée au bon endroit,
-              selon sa sensibilité.
-            </p>
-            <div className="mt-8">
-              <Button href={SITE.rdvUrl} arrow>
-                Demander un audit de souveraineté
-              </Button>
-            </div>
-          </div>
-          <div className="hidden lg:block">
-            <SceneIllustration scene="shield" tone="light" className="w-full" />
-          </div>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="Souverainete & confiance"
+        title="La performance numerique ne doit pas creer une dependance invisible."
+        subtitle="Digital House aide les organisations a arbitrer entre vitesse, cout, securite, conformite et autonomie technologique."
+        scene="shield"
+      />
 
-      {/* Le coût de la dépendance */}
-      <section className="py-16 md:py-20">
-        <Container className="max-w-3xl">
+      <section className="bg-white py-20 text-ink md:py-24">
+        <Container className="max-w-4xl">
           <p className="eyebrow text-accent">Le moment</p>
-          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight">
-            La souveraineté est devenue un critère d&apos;achat
+          <h2 className="mt-4 font-display text-4xl font-black leading-tight md:text-5xl">
+            La souverainete devient un critere de decision, pas un slogan.
           </h2>
-          <p className="mt-4 text-lg leading-relaxed text-muted">
-            En 2026, l&apos;Europe a publié un référentiel chiffré de souveraineté du cloud et engagé
-            des marchés-cadres dédiés. Les administrations devront migrer leurs données sensibles vers
-            des fournisseurs certifiés européens, et les marchés publics intègrent désormais des
-            critères de souveraineté. Pour les entreprises, l&apos;approche qui s&apos;impose est
-            hybride. Conseiller cette articulation est une compétence rare — c&apos;est l&apos;un de
-            nos piliers.
+          <p className="mt-6 text-lg leading-8 text-muted">
+            Les directions doivent savoir ou circulent les donnees, quels fournisseurs deviennent
+            critiques, quelles obligations s&apos;appliquent et quels compromis sont acceptables. Notre
+            approche est pragmatique : chaque donnee au bon endroit, chaque usage avec le bon niveau
+            de controle.
           </p>
         </Container>
       </section>
 
-      {/* L'offre */}
-      <section className="bg-soft py-16 md:py-20">
+      <section className="bg-black py-20 text-white md:py-24">
         <Container>
-          <p className="eyebrow text-accent">Notre offre</p>
-          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight">
-            Quatre leviers pour reprendre la main
-          </h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr]">
+            <div>
+              <p className="eyebrow text-accent">Notre offre</p>
+              <h2 className="mt-4 font-display text-4xl font-black leading-tight md:text-5xl">
+                Quatre leviers pour reprendre la main.
+              </h2>
+            </div>
+            <p className="max-w-2xl text-lg leading-8 text-neutral-300">
+              Nous traitons la souverainete comme une couche transversale : architecture, cyber,
+              donnees, IA, achats, juridique et operations. L&apos;objectif n&apos;est pas de ralentir les
+              projets, mais de choisir le bon niveau de controle pour chaque usage : ce qui peut aller
+              vite doit aller vite, ce qui touche aux donnees sensibles doit etre concu avec plus de
+              garanties.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-px overflow-hidden border border-white/10 bg-white/10 md:grid-cols-2">
             {OFFRE.map((o, i) => (
-              <div key={o.titre} className="rounded-2xl border border-line bg-white p-7">
-                <span className="font-display text-2xl font-black text-accent/30">0{i + 1}</span>
-                <p className="mt-2 font-display text-lg font-extrabold tracking-tight">{o.titre}</p>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{o.texte}</p>
-              </div>
+              <article key={o.titre} className="dh-hover-card dh-hover-card-dark min-h-64 p-7">
+                <span className="font-mono text-sm text-accent">0{i + 1}</span>
+                <p className="mt-5 font-display text-2xl font-black">{o.titre}</p>
+                <p className="dh-card-muted mt-4 text-sm leading-7">{o.texte}</p>
+              </article>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* Cadre réglementaire */}
-      <section className="py-16 md:py-20">
+      <section className="bg-[#f3f3f6] py-16 text-ink md:py-20">
         <Container>
-          <p className="eyebrow text-accent">Cadre réglementaire</p>
-          <div className="mt-4 flex flex-wrap gap-2.5">
-            {["AI Act", "RGPD", "NIS2", "CyFun", "Marchés publics", "EUCS"].map((t) => (
-              <span
-                key={t}
-                className="rounded-full border border-line bg-white px-4 py-1.5 text-sm font-medium"
-              >
+          <p className="eyebrow text-accent">Cadres et referentiels</p>
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            {["AI Act", "RGPD", "NIS2", "CyFun", "EUCS", "Cloud souverain", "Open-weight models"].map((t) => (
+              <span key={t} className="rounded-full border border-line bg-white px-4 py-1.5 text-sm font-medium">
                 {t}
               </span>
             ))}
@@ -115,20 +96,20 @@ export default function SouverainetePage() {
         </Container>
       </section>
 
-      <section className="bg-accent py-16 text-center">
-        <Container>
-          <h2 className="font-display text-3xl font-black tracking-tight text-white md:text-4xl">
-            Où sont vraiment vos données ?
-          </h2>
-          <p className="mx-auto mt-3 max-w-lg text-white/85">
-            Un audit de souveraineté pour le savoir — et un plan d&apos;action clair pour reprendre la
-            main.
-          </p>
-          <div className="mt-7 flex justify-center">
-            <Button href={SITE.rdvUrl} variant="white" arrow>
-              Demander un audit de souveraineté
-            </Button>
+      <section className="dh-cta-violet py-16">
+        <Container className="grid gap-6 text-center md:grid-cols-[1fr_auto] md:items-center md:text-left">
+          <div>
+            <p className="eyebrow">Audit de souverainete</p>
+            <h2 className="mt-3 font-display text-3xl font-black md:text-4xl">
+              Ou sont vraiment vos donnees ?
+            </h2>
+            <p className="mt-3 max-w-xl">
+              Un diagnostic clair pour identifier les risques et prioriser les actions.
+            </p>
           </div>
+          <Button href={SITE.rdvUrl} variant="dark" arrow>
+            Demander un audit
+          </Button>
         </Container>
       </section>
     </>

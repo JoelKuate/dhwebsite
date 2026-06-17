@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0c0f16;
-  --color-navy: #0b1d3a;
-  --color-accent: #3ea6ff;
-  --color-accent-warm: #7cc7ff;
-  --color-blue: #2f6bff;
-  --color-violet: #3ea6ff;
-  --color-soft: #f4f6fb;
-  --color-line: #e4e8f0;
-  --color-muted: #51607a;
+  --color-ink: #050505;
+  --color-navy: #101018;
+  --color-accent: #a100ff;
+  --color-accent-warm: #d9a7ff;
+  --color-blue: #4de3ff;
+  --color-violet: #a100ff;
+  --color-cyan: #4de3ff;
+  --color-soft: #f3f3f6;
+  --color-line: #dedee6;
+  --color-muted: #5c5c68;
 
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-body), ui-sans-serif, system-ui, sans-serif;
@@ -19,7 +20,7 @@
 /* Les titres utilisent la police display, le corps la police body */
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 html {
@@ -36,11 +37,101 @@ body {
   color: #fff;
 }
 
+/* ---- Corporate hover cards ---- */
+.dh-hover-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: var(--color-ink);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.dh-hover-card::before {
+  content: "";
+  width: 3.125rem;
+  height: 0.25rem;
+  background: var(--color-accent);
+  margin-bottom: 2rem;
+  transition: width 180ms ease;
+}
+
+.dh-hover-card:hover {
+  background: #050505;
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(161, 0, 255, 0.45);
+}
+
+.dh-hover-card:hover::before {
+  width: 4.5rem;
+}
+
+.dh-hover-card-dark {
+  background: #050505;
+  color: #fff;
+}
+
+.dh-hover-card-dark:hover {
+  background: #fff;
+  color: #050505;
+}
+
+.dh-card-muted {
+  color: var(--color-muted);
+  transition: color 180ms ease;
+}
+
+.dh-hover-card:hover .dh-card-muted {
+  color: #d4d4d8;
+}
+
+.dh-hover-card-dark .dh-card-muted {
+  color: #a1a1aa;
+}
+
+.dh-hover-card-dark:hover .dh-card-muted {
+  color: rgba(5, 5, 5, 0.68);
+}
+
+.dh-card-link {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.dh-cta-violet {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.dh-cta-violet .eyebrow,
+.dh-cta-violet p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.dh-cta-violet h2,
+.dh-cta-violet h3 {
+  color: #fff;
+}
+
+.dh-mobile-cta-title {
+  font-size: clamp(2.4rem, 11vw, 4.2rem);
+  line-height: 0.98;
+}
+
+@media (min-width: 768px) {
+  .dh-mobile-cta-title {
+    font-size: 4.5rem;
+  }
+}
+
 /* ---- Eyebrow / mono label ---- */
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0;
   text-transform: uppercase;
   font-weight: 500;
 }
@@ -66,7 +157,7 @@ body {
   height: 38rem;
   top: -14rem;
   right: -10rem;
-  background: radial-gradient(circle at 30% 30%, #cfe8ff, #3ea6ff 55%, transparent 70%);
+  background: linear-gradient(135deg, #a100ff, #4de3ff 55%, transparent 70%);
   opacity: 0.45;
 }
 .mesh::after {
@@ -74,7 +165,7 @@ body {
   height: 30rem;
   bottom: -12rem;
   left: -8rem;
-  background: radial-gradient(circle at 50% 50%, #9fc4ff, #0b1d3a 60%, transparent 74%);
+  background: linear-gradient(135deg, #4de3ff, #101018 60%, transparent 74%);
   opacity: 0.3;
 }
 
@@ -108,7 +199,7 @@ body {
   height: 46rem;
   top: -16rem;
   left: -8rem;
-  background: radial-gradient(circle at 40% 40%, #6fc0ff, #3ea6ff 45%, transparent 70%);
+  background: linear-gradient(135deg, #a100ff, #4de3ff 45%, transparent 70%);
   animation: drift1 18s ease-in-out infinite;
 }
 .aurora-2 {
@@ -116,7 +207,7 @@ body {
   height: 40rem;
   top: -6rem;
   right: -10rem;
-  background: radial-gradient(circle at 50% 50%, #4f8fe6, #1e3f73 45%, transparent 70%);
+  background: linear-gradient(135deg, #6f00c9, #101018 45%, transparent 70%);
   animation: drift2 22s ease-in-out infinite;
 }
 .aurora-3 {
@@ -124,7 +215,7 @@ body {
   height: 38rem;
   bottom: -18rem;
   left: 30%;
-  background: radial-gradient(circle at 50% 50%, #8fd0ff, #3ea6ff 45%, transparent 70%);
+  background: linear-gradient(135deg, #4de3ff, #a100ff 45%, transparent 70%);
   animation: drift3 26s ease-in-out infinite;
 }
 @keyframes drift1 {

@@ -5,81 +5,63 @@ import { getArticles } from "@/lib/articles";
 
 export const metadata = { title: "Ressources" };
 
-const GRADIENTS = [
-  "linear-gradient(135deg,#3ea6ff,#7cc7ff)",
-  "linear-gradient(135deg,#0b1d3a,#3ea6ff)",
-  "linear-gradient(135deg,#7cc7ff,#3ea6ff)",
-  "linear-gradient(135deg,#3ea6ff,#0b1d3a)",
-];
-const DOTS = "radial-gradient(rgba(255,255,255,0.25) 1px, transparent 1px)";
-
 export default function RessourcesPage() {
   const articles = getArticles();
   return (
     <>
       <PageHero
         eyebrow="Ressources"
-        title="Analyses, études de cas et publications"
-        subtitle="Notre regard sur la souveraineté, l'IA, les agents et la gouvernance — et nos réalisations."
+        title="Le centre de preuves et d'analyses Digital House."
+        subtitle="Etudes de cas, publications, visions marche et actifs de reference pour comprendre, cadrer et deployer une transformation IA qui produit des resultats."
         scene="book"
       />
 
-      {/* Accès rapides */}
-      <section className="py-12">
+      <section className="bg-white py-16 text-ink md:py-20">
         <Container>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-px overflow-hidden border border-line bg-line md:grid-cols-2">
             <Link
               href="/realisations"
-              className="group flex items-center justify-between rounded-2xl border border-line p-7 transition-all hover:border-ink/30 hover:shadow-md"
+              className="dh-hover-card group p-8"
             >
-              <div>
-                <p className="font-display text-xl font-extrabold tracking-tight">Études de cas</p>
-                <p className="mt-1 text-sm text-muted">Nos réalisations, par secteur et par résultat.</p>
-              </div>
-              <span className="text-accent transition-transform group-hover:translate-x-1">→</span>
+              <p className="font-display text-3xl font-black">Etudes de cas</p>
+              <p className="dh-card-muted mt-3 text-sm leading-7">
+                Nos realisations, par secteur, technologie et resultat operationnel.
+              </p>
+              <span className="dh-card-link mt-8 inline-block text-sm">Voir les projets -&gt;</span>
             </Link>
             <Link
               href="/produits/ia4africa"
-              className="group flex items-center justify-between rounded-2xl border border-line p-7 transition-all hover:border-ink/30 hover:shadow-md"
+              className="dh-hover-card group p-8"
             >
-              <div>
-                <p className="font-display text-xl font-extrabold tracking-tight">Le livre — ia4africa</p>
-                <p className="mt-1 text-sm text-muted">L&apos;ouvrage de référence sur l&apos;IA en Afrique.</p>
-              </div>
-              <span className="text-accent transition-transform group-hover:translate-x-1">→</span>
+              <p className="font-display text-3xl font-black">ia4africa</p>
+              <p className="dh-card-muted mt-3 text-sm leading-7">
+                Notre actif de reference sur l&apos;IA, les usages et la souverainete en Afrique.
+              </p>
+              <span className="dh-card-link mt-8 inline-block text-sm">Decouvrir -&gt;</span>
             </Link>
           </div>
         </Container>
       </section>
 
-      {/* Analyses */}
-      <section className="pb-16 md:pb-20">
+      <section className="bg-black py-20 text-white md:py-24">
         <Container>
           <p className="eyebrow text-accent">Analyses</p>
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
+          <h2 className="mt-4 max-w-3xl font-display text-4xl font-black leading-tight md:text-5xl">
+            Lire le marche avec un prisme actionnable.
+          </h2>
+          <div className="mt-12 grid gap-px overflow-hidden border border-white/10 bg-white/10 md:grid-cols-3">
             {articles.map((a, i) => (
               <Link
                 key={a.slug}
                 href={`/actualites/${a.slug}`}
-                className="group block overflow-hidden rounded-2xl border border-line transition-all hover:shadow-lg"
+                className="dh-hover-card dh-hover-card-dark group min-h-72 justify-between p-6"
               >
-                <div
-                  className="relative h-44 overflow-hidden"
-                  style={{ background: GRADIENTS[i % GRADIENTS.length] }}
-                >
-                  <span
-                    className="absolute inset-0 transition-transform duration-500 group-hover:scale-110"
-                    style={{ backgroundImage: DOTS, backgroundSize: "16px 16px" }}
-                  />
-                  <span className="absolute left-4 top-4 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold text-ink">
-                    Analyse
-                  </span>
+                <div>
+                  <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>
+                  <p className="mt-6 font-display text-2xl font-black leading-tight">{a.titre}</p>
+                  <p className="dh-card-muted mt-4 text-sm leading-7">{a.resume}</p>
                 </div>
-                <div className="p-6">
-                  <p className="eyebrow text-muted">{a.date}</p>
-                  <p className="mt-2 font-display text-lg font-bold leading-snug">{a.titre}</p>
-                  <p className="mt-2 text-sm text-muted">{a.resume}</p>
-                </div>
+                <span className="dh-card-link mt-8 text-sm">Lire -&gt;</span>
               </Link>
             ))}
           </div>

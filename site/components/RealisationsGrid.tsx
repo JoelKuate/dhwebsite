@@ -15,8 +15,8 @@ export default function RealisationsGrid() {
       <div className="flex flex-wrap gap-2">
         <button
           onClick={() => setFiltre(null)}
-          className={`rounded-full border px-4 py-1.5 text-sm ${
-            filtre === null ? "border-ink bg-ink text-white" : "border-neutral-200 hover:border-ink"
+          className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+            filtre === null ? "border-black bg-black text-white" : "border-line hover:border-black"
           }`}
         >
           Tous
@@ -25,32 +25,27 @@ export default function RealisationsGrid() {
           <button
             key={s.slug}
             onClick={() => setFiltre(s.slug)}
-            className={`rounded-full border px-4 py-1.5 text-sm ${
-              filtre === s.slug
-                ? "border-ink bg-ink text-white"
-                : "border-neutral-200 hover:border-ink"
+            className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+              filtre === s.slug ? "border-black bg-black text-white" : "border-line hover:border-black"
             }`}
           >
             {s.titre}
           </button>
         ))}
       </div>
-      <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid gap-px overflow-hidden border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
         {liste.map((r) => (
-          <div
-            key={r.slug}
-            className="flex flex-col overflow-hidden rounded-2xl border border-line transition-shadow hover:shadow-lg"
-          >
-            <div>
+          <article key={r.slug} className="dh-hover-card group min-h-96">
+            <div className="border-b border-line group-hover:border-white/10">
               <SceneIllustration scene={secteurScene(r.secteur)} className="h-36 w-full" />
             </div>
             <div className="flex flex-1 flex-col p-6">
               <p className="eyebrow text-accent">{secteurTitre(r.secteur)}</p>
-              <p className="mt-2 font-extrabold tracking-tight">{r.titre}</p>
-              <p className="mt-2 flex-1 text-sm text-muted">{r.resume}</p>
-              <p className="mt-3 text-sm font-semibold text-ink">→ {r.resultat}</p>
+              <p className="mt-4 font-display text-2xl font-black leading-tight">{r.titre}</p>
+              <p className="dh-card-muted mt-3 flex-1 text-sm leading-7">{r.resume}</p>
+              <p className="dh-card-link mt-5 text-sm">Resultat : {r.resultat}</p>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </>

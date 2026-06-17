@@ -25,32 +25,41 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     .slice(0, 3);
 
   return (
-    <article className="py-20">
-      <Container className="max-w-3xl">
-        <p className="text-xs font-bold uppercase tracking-widest text-accent">
-          Actualités · {article.meta.date}
-        </p>
-        <h1 className="mt-3 text-3xl font-extrabold tracking-tight md:text-5xl">
-          {article.meta.titre}
-        </h1>
-        <div className="prose-dh mt-10">
-          <MDXRemote source={article.contenu} />
-        </div>
-        {autres.length > 0 && (
-          <div className="mt-16 border-t border-neutral-200 pt-8">
-            <p className="text-sm font-semibold">À lire ensuite</p>
-            <ul className="mt-3 space-y-2">
-              {autres.map((a) => (
-                <li key={a.slug}>
-                  <Link href={`/actualites/${a.slug}`} className="text-sm text-accent hover:underline">
-                    {a.titre}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+    <>
+      <section className="bg-black py-20 text-white md:py-28">
+        <Container className="max-w-4xl">
+          <p className="eyebrow text-accent">Insight / {article.meta.date}</p>
+          <h1 className="mt-5 font-display text-4xl font-black leading-tight md:text-6xl">
+            {article.meta.titre}
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-neutral-300">{article.meta.resume}</p>
+        </Container>
+      </section>
+
+      <article className="bg-white py-16 text-ink md:py-20">
+        <Container className="max-w-3xl">
+          <div className="prose-dh">
+            <MDXRemote source={article.contenu} />
           </div>
-        )}
-      </Container>
-    </article>
+          {autres.length > 0 && (
+            <div className="mt-16 border-t border-line pt-8">
+              <p className="eyebrow text-accent">A lire ensuite</p>
+              <div className="mt-5 grid gap-px overflow-hidden border border-line bg-line">
+                {autres.map((a) => (
+                  <Link
+                    key={a.slug}
+                    href={`/actualites/${a.slug}`}
+                    className="flex items-center justify-between bg-white p-4 text-sm font-semibold transition-colors hover:bg-black hover:text-white"
+                  >
+                    <span>{a.titre}</span>
+                    <span className="text-accent">-&gt;</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+        </Container>
+      </article>
+    </>
   );
 }
